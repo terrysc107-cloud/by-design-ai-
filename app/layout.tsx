@@ -13,10 +13,10 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'AI by Design — Persistent AI Agents and Business Systems',
+  title: 'AIxDesign — Persistent AI Agents and Business Systems',
   description:
-    'AI by Design builds persistent agents and workflows that take on real responsibilities inside your business.',
-  applicationName: 'AI by Design',
+    'AIxDesign builds persistent agents and workflows that take on real responsibilities inside your business.',
+  applicationName: 'AIxDesign',
   keywords: [
     'AI business coaching',
     'AI consulting',
@@ -34,21 +34,21 @@ export const metadata: Metadata = {
     'Make.com',
     'Go High Level',
   ],
-  authors: [{ name: 'Terry — AI by Design', url: SITE_URL }],
-  creator: 'AI by Design',
-  publisher: 'AI by Design',
+  authors: [{ name: 'Terry — AIxDesign', url: SITE_URL }],
+  creator: 'AIxDesign',
+  publisher: 'AIxDesign',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: SITE_URL,
-    siteName: 'AI by Design',
-    title: 'AI by Design — Persistent AI Agents and Business Systems',
+    siteName: 'AIxDesign',
+    title: 'AIxDesign — Persistent AI Agents and Business Systems',
     description:
       'Give AI standing work, not one-off prompts. Build persistent agents and workflows around the way your business actually operates.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI by Design — Persistent AI Agents and Business Systems',
+    title: 'AIxDesign — Persistent AI Agents and Business Systems',
     description: 'Persistent agents and workflows for businesses ready to run on AI.',
     creator: '@aixdesign',
   },
@@ -77,7 +77,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={GeistSans.variable}>
-      <body className="font-sans bg-background text-white antialiased">
+      <body className="font-sans bg-paper text-ink antialiased">
         <OrganizationJsonLd />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <MetaPixel />

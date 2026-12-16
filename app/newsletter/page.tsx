@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://aixdesign.dev/newsletter',
-    siteName: 'AI by Design',
+    siteName: 'AIxDesign',
     title: TITLE,
     description: DESCRIPTION,
     images: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: '/brand/newsletter-og-1200x630.png',
         width: 1200,
         height: 630,
-        alt: 'The Operator Signal by AI by Design — one useful AI move every week',
+        alt: 'The Operator Signal by AIxDesign — one useful AI move every week',
       },
     ],
   },
@@ -67,12 +67,12 @@ export default function NewsletterPage() {
     '@context': 'https://schema.org',
     '@type': 'CreativeWorkSeries',
     name: 'The Operator Signal',
-    alternateName: 'The AI by Design Newsletter',
+    alternateName: 'The AIxDesign Newsletter',
     description: DESCRIPTION,
     url: 'https://aixdesign.dev/newsletter',
     publisher: {
       '@type': 'Organization',
-      name: 'AI by Design',
+      name: 'AIxDesign',
       url: 'https://aixdesign.dev',
     },
   }
@@ -170,7 +170,7 @@ export default function NewsletterPage() {
           <header>
             <div>
               <Image src="/brand/aixdesign-mark.svg" alt="" width={30} height={30} />
-              <strong>AI by Design</strong>
+              <strong>AIxDesign</strong>
             </div>
             <span>The Operator Signal</span>
           </header>

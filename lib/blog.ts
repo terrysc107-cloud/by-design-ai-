@@ -26,7 +26,7 @@ function readPostFile(slug: string): Post | null {
     title: data.title ?? slug,
     description: data.description ?? '',
     date: data.date ? String(data.date).slice(0, 10) : '1970-01-01',
-    author: data.author ?? 'AI by Design',
+    author: data.author ?? 'AIxDesign',
     tags: Array.isArray(data.tags) ? data.tags : [],
     draft: Boolean(data.draft),
     content,

@@ -135,7 +135,7 @@ const NEGATION =
 const CROSS_BRAND: Rule[] = [
   {
     re: /\b(SPD Cert Prep|spdcertprep|CRCST|sterile processing|Aseptic Technical Solutions)\b/gi,
-    why: "Cross-brand leak. These belong to Terry's SPD and ATS channels, never to AI by Design.",
+    why: "Cross-brand leak. These belong to Terry's SPD and ATS channels, never to AIxDesign.",
   },
 ]
 

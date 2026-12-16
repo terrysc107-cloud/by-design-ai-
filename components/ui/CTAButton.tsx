@@ -63,11 +63,11 @@ export default function CTAButton({
       onClick={onClick}
       disabled={loading}
       whileTap={shouldReduce ? {} : { scale: 0.97 }}
-      className={`cta-btn ${sizeClasses} ${isHovered && !shouldReduce ? 'animate-gold-pulse' : ''} ${className} disabled:opacity-50 disabled:cursor-not-allowed`}
+      className={`cta-btn ${sizeClasses} ${className} disabled:opacity-50 disabled:cursor-not-allowed`}
     >
       {loading ? (
         <span className="flex items-center gap-2">
-          <span className="w-4 h-4 border-2 border-gold border-t-transparent rounded-full animate-spin" />
+          <span className="w-4 h-4 border-2 border-blue border-t-transparent rounded-full animate-spin" />
           Processing…
         </span>
       ) : (

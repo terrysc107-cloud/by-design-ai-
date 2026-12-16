@@ -13,22 +13,22 @@ import EnrollAction from './EnrollAction'
 import './foundations.css'
 
 const DESCRIPTION =
-  'A self-paced beginner course from AI by Design. No coding, no technical background. Learn to use AI for real tasks at work and in everyday life, in 12 narrated chapters. Works in ChatGPT, Claude, or Gemini.'
+  'A self-paced beginner course from AIxDesign. No coding, no technical background. Learn to use AI for real tasks at work and in everyday life, in 12 narrated chapters. Works in ChatGPT, Claude, or Gemini.'
 
 export const metadata: Metadata = {
-  title: 'AI Foundations, Self-Paced Course | AI by Design',
+  title: 'AI Foundations, Self-Paced Course | AIxDesign',
   description: DESCRIPTION,
   alternates: { canonical: '/education/ai-foundations' },
   openGraph: {
     type: 'website',
     url: 'https://aixdesign.dev/education/ai-foundations',
-    title: 'AI Foundations | AI by Design',
+    title: 'AI Foundations | AIxDesign',
     description: DESCRIPTION,
     images: ['/foundations/poster.webp'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Foundations | AI by Design',
+    title: 'AI Foundations | AIxDesign',
     description: DESCRIPTION,
     images: ['/foundations/poster.webp'],
   },

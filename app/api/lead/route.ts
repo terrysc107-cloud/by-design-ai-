@@ -6,7 +6,7 @@ import { nextDripDate } from '@/lib/drip'
 
 // Known lead sources (lane front doors). Anything else falls back to the
 // default so a bad/spoofed value can't pollute the column.
-const ALLOWED_SOURCES = new Set(['lead_magnet', 'medical'])
+const ALLOWED_SOURCES = new Set(['lead_magnet'])
 
 export async function POST(req: NextRequest) {
   try {

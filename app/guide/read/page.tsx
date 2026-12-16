@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { courseUrl, labWaitlistUrl } from '@/lib/education'
+import { FOUNDATIONS_PRICE, labWaitlistUrl } from '@/lib/education'
 import { DISCOVERY_CALL_URL } from '@/lib/cta'
 import Image from 'next/image'
 import '../guide.css'
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: 'The Board Method: Build AI Employees That Run Without You | AI by Design',
+  title: 'The Board Method: Build AI Employees That Run Without You | AIxDesign',
   description:
     'A free guide to running your business on a board of AI employees. Charter, Floor, Run, Review, Promote — the five steps, the four files they read, and the honest limits of what this does.',
   alternates: { canonical: '/guide/read' },
@@ -230,23 +230,20 @@ export default function GuidePage() {
           Build It
         </p>
         <h2 className="text-2xl md:text-4xl font-semibold tracking-tight mb-4 max-w-xl mx-auto">
-          You have the method. The course builds it with you.
+          New to AI? Start with the foundations.
         </h2>
         <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-md mx-auto mb-10">
-          Everything above is the shape. The course is the build: the files, the schedule, the
-          permissions that keep it contained, and how to tell a useful run from a plausible one.
-          Written for people who have never coded.
+          AI Foundations is the self-paced beginner course: 12 short chapters, real projects, and
+          one task from your week turned into a checked, repeatable routine. No coding.
         </p>
-        <a
-          href={courseUrl('guide-read-course')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block border border-amber-500 text-amber-500 px-10 py-4 text-xs tracking-widest uppercase hover:bg-amber-500 hover:text-black transition-colors duration-200"
+        <Link
+          href="/education/ai-foundations"
+          className="inline-block rounded-xl bg-[#2878FF] text-white px-10 py-4 text-sm font-semibold hover:bg-white hover:text-[#09111F] transition-colors duration-200"
         >
-          See the course →
-        </a>
+          See AI Foundations →
+        </Link>
         <p className="text-zinc-600 text-[10px] tracking-widest uppercase mt-6">
-          One-time · Lifetime access
+          {FOUNDATIONS_PRICE} one-time · Self-paced
         </p>
 
         {/* The two hops this page used to be missing.
@@ -295,7 +292,7 @@ export default function GuidePage() {
       {/* Footer */}
       <div className="bg-zinc-950 border-t border-white/5 px-6 py-6 text-center">
         <p className="text-zinc-600 text-xs">
-          © 2026 AI by Design.{' '}
+          © 2026 AIxDesign.{' '}
           <Link href="/" className="hover:text-zinc-400">
             aixdesign.dev
           </Link>

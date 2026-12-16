@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://aixdesign.dev/voice-agent',
-    siteName: 'AI by Design',
+    siteName: 'AIxDesign',
     title: TITLE,
     description: DESCRIPTION,
     images: [{ url: '/voice-agent/scene-01-poster.png', width: 1920, height: 1080 }],

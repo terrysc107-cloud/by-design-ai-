@@ -2,7 +2,7 @@ import { getOpenAI, OPENAI_MODEL } from './openai'
 
 /**
  * Content engine — generates on-brand LinkedIn posts for a given audience
- * "lane" (e.g. medical), in the AI by Design voice, across the four content
+ * "lane" (e.g. medical), in the AIxDesign voice, across the four content
  * pillars from docs/BRAND-KIT.md §9.
  *
  * The business is general (AI automation for any industry); each lane is just
@@ -130,7 +130,7 @@ function pillarPlan(count: number, fixed?: Pillar): Pillar[] {
 }
 
 function buildSystemPrompt(lane: Lane): string {
-  return `You are the content engine for AI by Design (aixdesign.dev), an AI business coaching & consulting agency. You write LinkedIn posts that make ONE specific person stop scrolling and recognize themselves.
+  return `You are the content engine for AIxDesign (aixdesign.dev), an AI business coaching & consulting agency. You write LinkedIn posts that make ONE specific person stop scrolling and recognize themselves.
 
 THE OFFER (what every post in THIS lane is ultimately selling): ${lane.offer}
 

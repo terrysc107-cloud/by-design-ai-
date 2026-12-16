@@ -16,9 +16,9 @@ export default function Footer() {
           <div className="site-footer__signup"><p>One useful AI move a week.</p><NewsletterSignup variant="inline" source="footer" /></div>
         </div>
         <div className="site-footer__bottom">
-          <span>© 2026 AI by Design. All rights reserved.</span>
+          <span>© 2026 AIxDesign. All rights reserved.</span>
           <nav className="site-footer__links" aria-label="Footer navigation">
-            <Link href="/about">About</Link><Link href="/voice-agent">Agents</Link><Link href="/education">Education</Link><Link href="/newsletter">Newsletter</Link><Link href="/blog">Blog</Link><Link href="/guide">Free guide</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
+            <Link href="/education/ai-foundations">Course</Link><Link href="/about">About</Link><Link href="/voice-agent">Agents</Link><Link href="/education">Education</Link><Link href="/newsletter">Newsletter</Link><Link href="/blog">Blog</Link><Link href="/guide">Free guide</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
           </nav>
         </div>
       </div>

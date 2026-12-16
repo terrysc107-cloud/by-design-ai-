@@ -8,6 +8,7 @@ import './site-shell.css'
 const nav = [
   ['About', '/about'],
   ['Agents', '/voice-agent'],
+  ['Course', '/education/ai-foundations'],
   ['Education', '/education'],
   ['Insights', '/newsletter'],
   ['Blog', '/blog'],
@@ -35,7 +36,7 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="site-header__inner">
-        <Link href="/" aria-label="AI by Design home" className="site-brand" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="AIxDesign home" className="site-brand" onClick={() => setOpen(false)}>
           <img src="/brand/aixdesign-mark.svg" alt="" />
           <span>aixdesign</span>
         </Link>

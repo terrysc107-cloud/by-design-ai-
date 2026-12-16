@@ -15,19 +15,21 @@ import {
 import '../education.css'
 
 export const metadata: Metadata = {
-  title: 'My AI Board — Self-Paced Course | AI by Design',
+  title: 'My AI Board — Self-Paced Course | AIxDesign',
   description:
-    `Build your own AI board: a few narrow assistants that read your real numbers on a schedule and hand you a meeting you can act on. No coding. ${COURSE_PRICE} one-time. Independent educational product by AI by Design.`,
+    `Build your own AI board: a few narrow assistants that read your real numbers on a schedule and hand you a meeting you can act on. No coding. ${COURSE_PRICE} one-time. Independent educational product by AIxDesign.`,
   alternates: { canonical: '/education/claude-code' },
+  // Hidden 2026-12-16 while AI Foundations is the one course promoted. URL kept for past buyers.
+  robots: { index: false, follow: true },
   openGraph: {
     type: 'website',
     url: 'https://aixdesign.dev/education/claude-code',
-    title: 'My AI Board — AI by Design',
+    title: 'My AI Board — AIxDesign',
     description: `Build an AI board that runs your standing work on a schedule. ${COURSE_PRICE} one-time, self-paced.`,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'My AI Board — AI by Design',
+    title: 'My AI Board — AIxDesign',
     description: `Build an AI board that runs your standing work on a schedule. ${COURSE_PRICE} one-time, self-paced.`,
   },
 }
@@ -73,13 +75,13 @@ export default function ClaudeCodeCoursePage() {
           <nav className="mb-6" aria-label="Breadcrumb">
             <Link
               href="/education"
-              className="text-[10px] tracking-[0.25em] uppercase text-white/40 hover:text-gold transition-colors"
+              className="text-[10px] tracking-[0.25em] uppercase text-white/40 hover:text-blue transition-colors"
             >
               ← Education
             </Link>
           </nav>
 
-          <p className="text-gold text-[10px] tracking-[0.35em] uppercase font-medium mb-4">
+          <p className="text-blue text-[10px] tracking-[0.35em] uppercase font-medium mb-4">
             Self-paced course
           </p>
           <h1 className="text-3xl md:text-5xl font-semibold text-white tracking-tight leading-tight">
@@ -106,7 +108,7 @@ export default function ClaudeCodeCoursePage() {
             </span>
           </div>
           <p className="text-white/30 text-xs mt-4">
-            Hosted on runyouraiboard.com, the AI by Design course platform.
+            Hosted on runyouraiboard.com, the AIxDesign course platform.
           </p>
         </div>
       </section>
@@ -129,11 +131,11 @@ export default function ClaudeCodeCoursePage() {
                 key={item.step}
                 className={`flex gap-5 p-6 ${i > 0 ? 'border-t border-white/10' : ''}`}
               >
-                <span className="text-gold/50 text-xs font-mono pt-1 shrink-0 w-6">
+                <span className="text-blue/50 text-xs font-mono pt-1 shrink-0 w-6">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className="text-gold text-sm font-semibold tracking-wide mb-2">
+                  <h3 className="text-blue text-sm font-semibold tracking-wide mb-2">
                     {item.step}
                   </h3>
                   <p className="text-white/55 text-sm leading-relaxed">{item.detail}</p>
@@ -157,8 +159,8 @@ export default function ClaudeCodeCoursePage() {
             number.
           </p>
           <div className="mt-8 grid gap-px sm:grid-cols-2 bg-white/5 border border-white/10">
-            <div className="bg-background p-6">
-              <h3 className="text-gold text-sm font-semibold tracking-wide mb-2">
+            <div className="bg-paper p-6">
+              <h3 className="text-blue text-sm font-semibold tracking-wide mb-2">
                 A board that runs on a schedule
               </h3>
               <p className="text-white/55 text-sm leading-relaxed">
@@ -166,8 +168,8 @@ export default function ClaudeCodeCoursePage() {
                 to remember to open.
               </p>
             </div>
-            <div className="bg-background p-6">
-              <h3 className="text-gold text-sm font-semibold tracking-wide mb-2">
+            <div className="bg-paper p-6">
+              <h3 className="text-blue text-sm font-semibold tracking-wide mb-2">
                 A way to tell a useful run from a plausible one
               </h3>
               <p className="text-white/55 text-sm leading-relaxed">
@@ -191,13 +193,13 @@ export default function ClaudeCodeCoursePage() {
           </h2>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div>
-              <h3 className="text-gold text-sm font-semibold tracking-wide mb-4">
+              <h3 className="text-blue text-sm font-semibold tracking-wide mb-4">
                 This is for you if
               </h3>
               <ul className="flex flex-col gap-3">
                 {FOR_YOU.map(item => (
                   <li key={item} className="flex gap-3 text-white/55 text-sm leading-relaxed">
-                    <span className="text-gold/60 shrink-0" aria-hidden="true">
+                    <span className="text-blue/60 shrink-0" aria-hidden="true">
                       →
                     </span>
                     {item}
@@ -243,7 +245,7 @@ export default function ClaudeCodeCoursePage() {
           <div className="mt-6">
             <a
               href={labWaitlistUrl('claude-code-page-lab')}
-              className="text-[11px] tracking-widest uppercase text-gold/80 hover:text-gold transition-colors border-b border-gold/30 hover:border-gold pb-1"
+              className="text-[11px] tracking-widest uppercase text-blue/80 hover:text-blue transition-colors border-b border-blue/30 hover:border-blue pb-1"
             >
               {'Explore the labs'} →
             </a>
@@ -255,10 +257,10 @@ export default function ClaudeCodeCoursePage() {
       <section className="section pt-0">
         <div className="max-w-3xl mx-auto border-t border-white/10 pt-12">
           <h2 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">
-            Where this fits with the rest of AI by Design
+            Where this fits with the rest of AIxDesign
           </h2>
           <p className="text-white/55 text-sm md:text-base leading-relaxed mt-4">
-            AI by Design does two things, and they are the same system at two levels of
+            AIxDesign does two things, and they are the same system at two levels of
             done-for-you. This course is how you build it yourself. The consulting work is us
             diagnosing the bottleneck and shipping the system that removes it, in your business,
             with you.

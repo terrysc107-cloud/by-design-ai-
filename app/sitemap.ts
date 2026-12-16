@@ -26,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/medical`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/newsletter`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     // /coaching shipped in the September merge and was never added here, so it
@@ -34,12 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/coaching`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/guide`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/education`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    {
-      url: `${SITE_URL}/education/claude-code`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
     {
       url: `${SITE_URL}/education/ai-foundations`,
       lastModified: now,

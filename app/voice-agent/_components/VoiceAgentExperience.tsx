@@ -129,11 +129,11 @@ export default function VoiceAgentExperience() {
       <footer className="vd-footer">
         <a className="vd-brand" href="#top"><img src="/voice-agent/aix-mark.svg" alt="" width={28} height={28} /><span>AIxDesign <b>Voice</b></span></a>
         <nav aria-label="Footer">
-          <Link href="/">AI by Design</Link>
+          <Link href="/">AIxDesign</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
         </nav>
-        <p>Demo calls are simulated. © AI by Design</p>
+        <p>Demo calls are simulated. © AIxDesign</p>
       </footer>
     </main>
   )
