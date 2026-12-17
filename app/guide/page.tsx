@@ -7,7 +7,7 @@ import { DISCOVERY_CALL_URL } from '@/lib/cta'
 import { AFFILIATION_DISCLAIMER, FOUNDATIONS_NAME, FOUNDATIONS_PRICE } from '@/lib/education'
 import './guide.css'
 
-const TITLE = 'Your First AI Win: free Chapter 1 + 3 tested prompts'
+const TITLE = 'Free Chapter 1 of AI Foundations + 3 tested prompts'
 const DESCRIPTION =
   'Chapter 1 of AI Foundations, free, plus a 15-minute guide with three tested prompts: organize your week, write the email you keep putting off, or decode a confusing document. No coding.'
 
@@ -21,13 +21,11 @@ export const metadata: Metadata = {
     siteName: 'AIxDesign',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['https://aixdesign.dev/guide-og.png'],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['https://aixdesign.dev/guide-og.png'],
   },
 }
 
