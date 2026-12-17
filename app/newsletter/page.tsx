@@ -208,7 +208,7 @@ export default function NewsletterPage() {
           />
           <p>
             Want proof first? Browse the <Link href="/blog">latest insights</Link> or{' '}
-            <Link href="/guide">get The Board Method</Link>.
+            <Link href="/guide">get Chapter 1 of AI Foundations free</Link>.
           </p>
         </div>
       </section>

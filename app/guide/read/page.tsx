@@ -1,303 +1,197 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FOUNDATIONS_PRICE, labWaitlistUrl } from '@/lib/education'
-import { DISCOVERY_CALL_URL } from '@/lib/cta'
-import Image from 'next/image'
+import { FOUNDATIONS_NAME, FOUNDATIONS_PRICE } from '@/lib/education'
+import CopyPrompt from './CopyPrompt'
 import '../guide.css'
 
 export const metadata: Metadata = {
+  // Unlisted, not secured: the email is what the PDF is traded for, and
+  // someone who guesses a URL was never going to convert.
   robots: { index: false, follow: false },
-  title: 'The Board Method: Build AI Employees That Run Without You | AIxDesign',
-  description:
-    'A free guide to running your business on a board of AI employees. Charter, Floor, Run, Review, Promote — the five steps, the four files they read, and the honest limits of what this does.',
+  title: 'Your First AI Win | AIxDesign',
+  description: 'A 15-minute guide with three tested prompts. Works in free ChatGPT, Claude, or Gemini.',
   alternates: { canonical: '/guide/read' },
-  // UNLISTED, not secured. Moving the full guide off /guide stops it being the
-  // thing a social link gives away and keeps it out of search, but anyone with
-  // this URL can read it. Real gating would need auth, which is the wrong trade
-  // for a lead magnet: the email address is what we are selling the PDF for,
-  // and someone determined enough to guess a URL was never going to convert.
-  openGraph: {
-    type: 'article',
-    url: 'https://aixdesign.dev/guide/read',
-    title: 'The Board Method',
-    description:
-      'Five steps to AI employees that start work without you: Charter, Floor, Run, Review, Promote.',
-  },
 }
 
 /**
- * THE BOARD METHOD — the free guide.
+ * YOUR FIRST AI WIN: the free guide, and the source of /guide.pdf.
  *
- * Replaces "10 Automations Every Solo Operator Needs", which was a generic
- * listicle carrying invented figures ("3-8 leads lost per month"). Those numbers
- * came from nowhere, and this whole business is being built on the claim that we
- * only publish what we can support. The guide was contradicting the product.
+ * Adapted from AI Foundations "Start Here" (aixdesign-courses
+ * courses/foundations/ch00/first-win.md). The prompts and Sam's run were
+ * tested live in ChatGPT on 2026-10-25 with made-up data. If the lesson
+ * changes, change this too.
  *
- * The `symptom` field is where those invented costs used to live. It now names
- * something the reader can check in their own week, which is more persuasive
- * than a fabricated dollar figure and happens to be true.
+ * The PDF is this page printed by headless Chrome
+ * (`node scripts/render-guide-pdf.mjs`), so the two cannot drift.
  */
-const items = [
+const PROMPTS = [
   {
-    num: '01',
-    title: 'Charter',
-    image: '/guide/01-charter.png',
-    problem:
-      'Most people write a prompt. A prompt is what you ask this time, so every session starts from zero: you re-explain your business, it produces something generic, and nothing accumulates. A charter is who the seat is, in a file it reads before every single run.',
-    symptom: 'You find yourself re-explaining your business at the start of every conversation.',
-    fix:
-      'One file, five sections: identity (what this seat owns), disposition (how it decides when two reasonable options conflict), mandate (three to five things it is for), guardrails (what it must never claim and never do), and cadence (when it runs). The disposition line does the most work and is the one people skip.',
-    takeaway:
-      'Write the disposition line first, and make it name something the seat will refuse or kill, including things it would otherwise prefer. "Thoughtful and strategic" describes nobody. "Kills campaigns that do not perform, including her own favourites" changes what it does.',
+    id: 'A',
+    title: 'Organize your week',
+    pick: 'Your head is full and everything feels urgent. Start here if unsure.',
+    get: 'A short list of what matters most, a first step for each, and a simple plan for your week.',
+    prompt: `I'm going to give you a messy brain dump of everything on my mind this week. Turn it into a clear, realistic plan.
+
+1. Group the items into a few simple categories.
+2. Pick the 3 things that matter most this week. Give one line on why for each.
+3. Sort everything else into: do this week, schedule for later, ask for help, or drop.
+4. For each of the top 3, give me a first step that takes 15 minutes or less.
+5. Lay out a simple plan for my week. I have about [how much free time] on [which days].
+
+If something is unclear, make a sensible guess and list your guesses at the end so I can correct them. Use plain language and keep it short.
+
+My brain dump:
+[paste everything here]`,
   },
   {
-    num: '02',
-    title: 'Floor',
-    image: '/guide/02-floor.png',
-    problem:
-      'A target is a thing to reach, so it quietly becomes a ceiling: the number where attention stops. It also gives your seat nothing useful to say, because "you are at 68% of target" describes arithmetic rather than a situation.',
-    symptom: 'Your AI tells you things look broadly fine. Every week. Regardless of the week.',
-    fix:
-      'Rewrite every goal as a minimum acceptable outcome. Not the aspiration, the number below which the month went badly. Then instruct the seat to report distance to the floor and whether it will clear it, never percent to target.',
-    takeaway:
-      'If your assistant has never flagged anything, it almost certainly has no floors to measure against. Nothing can be off track when there is no line to be under. That is a ten-minute fix.',
+    id: 'B',
+    title: 'The email you keep putting off',
+    pick: 'There is a message you have been avoiding.',
+    get: 'A ready-to-edit draft and a list of what to check before you send it.',
+    prompt: `Help me write an email I've been putting off.
+
+Who it's to: [their role, for example "my landlord", "a client", "my manager"]
+What I need from it: [the outcome you want]
+What has happened so far: [2 to 4 short facts]
+Tone: [friendly, firm, apologetic, or brief]
+
+Write a draft under 150 words with a clear subject line. Do not add facts I did not give you. After the draft, list anything you assumed that I should check before sending.`,
   },
   {
-    num: '03',
-    title: 'Run',
-    image: '/guide/03-run.png',
-    problem:
-      'Everything most people do with AI is initiated by them. You decide there is work, you open a chat, you supply context. The ceiling is your attention, and nothing happens on a day you do not sit down.',
-    symptom: 'Last week nothing happened, because you were busy doing the work.',
-    fix:
-      'One standing run against durable files, on a schedule. Start with a single daily or weekly job that reads your goals and numbers and tells you what changed and what is off its floor. Add a liveness check, because scheduled work dies silently and the failure is invisible.',
-    takeaway:
-      'Schedule exactly one run this week, then diary a reminder to confirm it actually fired. A schedule nobody verifies is a schedule that stops without telling you.',
-  },
-  {
-    num: '04',
-    title: 'Review',
-    image: '/guide/04-review.png',
-    problem:
-      'Your board will produce something articulate every time. Articulate is free. The failure mode is not gibberish, it is a confident, well-written paragraph that could be about any business and quietly is not about yours.',
-    symptom: 'You cannot tell which parts of the answer came from your actual numbers.',
-    fix:
-      'Four checks, under a minute. Does every claim trace to a number in your files? Did it name what it did not have, rather than filling the gap? Is it consistent with decisions you already made? Could you act on it today? Three of the four failures are fixed by one line in the brief.',
-    takeaway:
-      'Grade your most recent AI output against those four. The one that usually fails is the second, and the fix is telling it explicitly to report missing numbers instead of estimating them.',
-  },
-  {
-    num: '05',
-    title: 'Promote',
-    image: '/guide/05-promote.png',
-    problem:
-      'Autonomy gets treated as a switch. Either you approve everything, which means the work only happens while you watch, or you turn approvals off and hope. The real question is never whether you trust it. It is which specific actions it has earned.',
-    symptom: 'You are either approving every single action, or you stopped looking a while ago.',
-    fix:
-      'Four ranks, each naming what it unlocks and what stays gated. The seat requests a promotion citing its own decision log; you grant or hold; promotions are revocable. Some decisions never move at any rank, and writing that down is what makes the rest safe to climb.',
-    takeaway:
-      'Write down what your assistant may do today without asking, and one thing it must earn the right to do. That single sentence is the beginning of a ladder.',
+    id: 'C',
+    title: 'A confusing document',
+    pick: 'You have a policy, letter, or set of instructions you do not fully understand.',
+    get: 'A plain-language summary, what you need to do, and the questions to ask.',
+    prompt: `I'm going to paste a document I find confusing. It is [what it is, for example "my gym's cancellation policy"].
+
+1. Explain it in plain language in 5 bullet points or fewer.
+2. Tell me what I need to do, if anything, and by when. Quote the exact line that says so.
+3. List 3 questions I should ask to be sure I understand it.
+
+If the document does not say something, write "not stated" instead of guessing.
+
+The document:
+[paste the text here]`,
   },
 ]
 
-export default function GuidePage() {
+const STEPS = [
+  ['Get it out of your head', '3 min', 'For A, write down everything on your mind this week, in any order, as messy as it comes. For B, jot down who the email is to, what you need, and what has happened so far. For C, copy the text of the document. Pick something public, or remove names and numbers first.'],
+  ['Paste your prompt', '2 min', 'Copy the prompt for your choice into a new chat. Replace the parts in [brackets]. Then send it.'],
+  ['Read it like the boss', '4 min', 'What is useful? What is wrong or missing? Check every name, date, and number against what you wrote. The AI drafts; you decide.'],
+  ['Make it better with one follow-up', '3 min', 'Reply in the same chat with one change: "Make this fit 30 minutes a day." "Move [item] to the top, it is due Friday." "Shorter and friendlier." "What did you leave out?"'],
+  ['Take the first step', '3 min', 'Put the first step on your calendar, send the email once you have checked it, or write down your questions.'],
+]
+
+export default function FirstWinGuide() {
   return (
-    <div className="guide-page guide-reader bg-white text-zinc-900 min-h-screen">
-      {/* Header */}
-      <div className="bg-zinc-950 text-white px-6 pt-20 pb-16">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-amber-500 text-[10px] tracking-[0.4em] uppercase font-medium mb-6">
-            Free Guide
-          </p>
-          <h1 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] mb-6">
-            The Board Method
-          </h1>
-          <p className="text-zinc-400 text-base md:text-lg leading-relaxed max-w-2xl">
-            How to build a small board of AI employees that read your real numbers on a
-            schedule and hand you a decision, instead of waiting for you to open a chat window.
-          </p>
-          <p className="text-zinc-600 text-xs tracking-widest uppercase mt-8">
-            Read time: approx. 12 minutes
+    <main className="guide-page fw">
+      <header className="fw-hero">
+        <div className="fw-wrap">
+          <p className="fw-eyebrow">AIxDesign · Free guide</p>
+          <h1>Your First AI Win</h1>
+          <p className="fw-lede">
+            Take one thing you have been putting off and use AI to move it forward, before you
+            learn a single technique. About 15 minutes, in any AI chat tool. A free ChatGPT,
+            Claude, or Gemini account is fine.
           </p>
         </div>
-      </div>
+      </header>
 
-      {/* Intro */}
-      <div className="max-w-3xl mx-auto px-6 py-16">
-        <div className="space-y-5 text-zinc-600 text-base leading-relaxed">
+      <div className="fw-wrap fw-body">
+        <section className="fw-rule">
+          <h2>One rule before you start</h2>
           <p>
-            You already know AI can help. The problem is that it only helps on days you
-            remember to ask, and every session starts from nothing.
+            Use first names only or placeholders (&quot;Client A&quot;, &quot;my manager&quot;). Never paste
+            passwords, account numbers, addresses, or patient or customer details into a chat.
           </p>
+        </section>
+
+        <section>
+          <h2>The five steps</h2>
+          <ol className="fw-steps">
+            {STEPS.map(([title, time, body], i) => (
+              <li key={title}>
+                <span className="fw-num">{i + 1}</span>
+                <div>
+                  <h3>{title} <span>{time}</span></h3>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h2>Pick one prompt</h2>
+          {PROMPTS.map(p => (
+            <article key={p.id} className="fw-card">
+              <h3><span>{p.id}</span>{p.title}</h3>
+              <p><strong>Pick it if:</strong> {p.pick}</p>
+              <p><strong>You walk away with:</strong> {p.get}</p>
+              <CopyPrompt text={p.prompt} />
+            </article>
+          ))}
+        </section>
+
+        <section>
+          <h2>Why it works</h2>
           <p>
-            A board fixes the remembering. It is a handful of narrow assistants, each with a
-            defined job, running on a schedule against a folder of plain files that describe
-            your business. Four files do most of the work: what you are trying to move, where
-            your numbers stand, what you have already decided, and who is in your pipeline.
+            Each prompt gives the AI four things: a <strong>goal</strong>, the{' '}
+            <strong>context</strong> it needs, the <strong>format</strong> you want back, and{' '}
+            <strong>what to do when it is unsure</strong>. That is most of what good prompting is.
           </p>
+        </section>
+
+        <section>
+          <h2>If it did not work</h2>
+          <ul className="fw-list">
+            <li><strong>Too long or generic?</strong> Reply: &quot;Shorter. Use only what I gave you.&quot;</li>
+            <li><strong>It got a fact wrong?</strong> Correct it in one line and ask it to redo the plan. That is normal, and catching it is your job.</li>
+            <li><strong>It asked you questions instead?</strong> Answer them briefly. It is trying to get the details right.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>A real run: Sam organizes the week</h2>
           <p>
-            None of this requires code, and none of it is tied to one AI tool. It is markdown
-            files and a schedule, so it runs on whatever you already use.
+            Sam is a made-up bookkeeper we follow through the course. Sam pasted Prompt A with a
+            messy brain dump (four client updates, a blurry invoice logo, an inbox at 140, two
+            free mornings) into ChatGPT. This is the real answer, from our demo account with
+            made-up data.
           </p>
-          <p className="text-zinc-900 font-medium">
-            Five steps. Charter, Floor, Run, Review, Promote. Each one is a file you end up
-            holding.
+          <img src="/first-win/first-win-plan.png" alt="ChatGPT groups Sam's brain dump and picks the top 3 priorities" />
+          <p>
+            Sam read it like the boss and caught one mistake: two clients were in the top 3{' '}
+            <em>and</em> in the &quot;ask for help&quot; list. One follow-up fixed it:
           </p>
-        </div>
-      </div>
-
-      {/* Items */}
-      <div className="max-w-3xl mx-auto px-6 pb-20 space-y-16">
-        {items.map((item) => (
-          <div key={item.num} className="border-t border-zinc-200 pt-12">
-            <div className="flex items-baseline gap-4 mb-6">
-              <span className="text-amber-500 text-sm font-medium tracking-widest">{item.num}</span>
-              <h2 className="text-xl md:text-2xl font-semibold text-zinc-900">{item.title}</h2>
-            </div>
-
-            {item.image ? (
-              <div className="w-full relative mb-8 rounded-sm overflow-hidden border border-zinc-200">
-                <Image
-                  src={item.image}
-                  alt={`A real ${item.title} file from a working board`}
-                  width={1376}
-                  height={768}
-                  className="w-full h-auto block"
-                />
-              </div>
-            ) : null}
-
-            <div className="space-y-5 text-zinc-600 text-sm md:text-base leading-relaxed">
-              <div>
-                <p className="text-[10px] tracking-[0.3em] uppercase text-zinc-400 font-medium mb-2">
-                  The Problem
-                </p>
-                <p>{item.problem}</p>
-              </div>
-
-              <div className="bg-amber-50 border border-amber-200/60 px-5 py-4 rounded-sm">
-                <p className="text-amber-700 text-sm font-medium">
-                  How you know it is missing: {item.symptom}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[10px] tracking-[0.3em] uppercase text-zinc-400 font-medium mb-2">
-                  The Fix
-                </p>
-                <p>{item.fix}</p>
-              </div>
-
-              <div className="border-l-2 border-zinc-900 pl-5">
-                <p className="text-[10px] tracking-[0.3em] uppercase text-zinc-400 font-medium mb-2">
-                  Your Next Step
-                </p>
-                <p className="text-zinc-900 font-medium">{item.takeaway}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* What it will not do — the honesty section */}
-      <div className="max-w-3xl mx-auto px-6 pb-20">
-        <div className="border-t border-zinc-200 pt-12">
-          <h2 className="text-xl md:text-2xl font-semibold text-zinc-900 mb-6">
-            What this will not do
-          </h2>
-          <div className="space-y-5 text-zinc-600 text-sm md:text-base leading-relaxed">
-            <p>
-              Worth saying plainly, because the failure is predictable. A board produces
-              analysis, drafts, and reminders on a schedule. It does not make the decisions. It
-              does not send the email. It cannot generate demand, and it will not notice that
-              the one thing blocking you is a conversation you have been avoiding for a month.
-            </p>
-            <p>
-              Run a board with nobody acting on it and you get very well organised reports about
-              a business that is not moving.
-            </p>
-            <p className="text-zinc-900 font-medium">
-              The honest promise is narrower and still worth it: it removes the excuse that you
-              did not have the analysis. The work stays yours.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Final CTA */}
-      <div className="bg-zinc-950 text-white px-6 py-20 text-center">
-        <p className="text-amber-500 text-[10px] tracking-[0.4em] uppercase font-medium mb-6">
-          Build It
-        </p>
-        <h2 className="text-2xl md:text-4xl font-semibold tracking-tight mb-4 max-w-xl mx-auto">
-          New to AI? Start with the foundations.
-        </h2>
-        <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-md mx-auto mb-10">
-          AI Foundations is the self-paced beginner course: 12 short chapters, real projects, and
-          one task from your week turned into a checked, repeatable routine. No coding.
-        </p>
-        <Link
-          href="/education/ai-foundations"
-          className="inline-block rounded-xl bg-[#2878FF] text-white px-10 py-4 text-sm font-semibold hover:bg-white hover:text-[#09111F] transition-colors duration-200"
-        >
-          See AI Foundations →
-        </Link>
-        <p className="text-zinc-600 text-[10px] tracking-widest uppercase mt-6">
-          {FOUNDATIONS_PRICE} one-time · Self-paced
-        </p>
-
-        {/* The two hops this page used to be missing.
-            Everything above routes to the course or to a call, so a reader who
-            wanted the PDF, or who wanted it built with them, had nowhere to go:
-            /guide is the lead magnet and it could not capture a lead, which
-            left the whole drip sequence reachable only from the homepage. */}
-        <div className="mt-12 pt-10 border-t border-zinc-800 max-w-lg mx-auto flex flex-col gap-3">
-          <p className="text-zinc-400 text-sm leading-relaxed">
-            Want this as a PDF?{' '}
-            <Link
-              href="/guide"
-              className="text-amber-500 underline underline-offset-4 hover:text-amber-400"
-            >
-              Get the PDF
-            </Link>{' '}
-            and a short series on the parts people get stuck on.
+          <blockquote>
+            Dana and Maria are already in the top 3, so take them off the other list. Make Tuesday
+            and Thursday a short checklist I can follow without thinking.
+          </blockquote>
+          <img src="/first-win/first-win-followup.png" alt="ChatGPT's updated Tuesday checklist after Sam's follow-up" />
+          <p>
+            Your answer will look different. AI tools word things differently every time, and that
+            is fine. What matters is that it is useful and that you checked it.
           </p>
-          <p className="text-zinc-400 text-sm leading-relaxed">
-            Would rather build it with people in the room?{' '}
-            <a
-              href={labWaitlistUrl('guide-page-lab')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-500 underline underline-offset-4 hover:text-amber-400"
-            >
-              The Build Lab
-            </a>{' '}
-            is a live cohort working on your own board.
-          </p>
-        </div>
-        <p className="text-zinc-500 text-xs mt-10">
-          Rather talk it through first?{' '}
-          <a
-            href={DISCOVERY_CALL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-300 underline underline-offset-4 hover:text-white"
-          >
-            Book a discovery call
-          </a>
-          .
-        </p>
-      </div>
+        </section>
 
-      {/* Footer */}
-      <div className="bg-zinc-950 border-t border-white/5 px-6 py-6 text-center">
-        <p className="text-zinc-600 text-xs">
-          © 2026 AIxDesign.{' '}
-          <Link href="/" className="hover:text-zinc-400">
-            aixdesign.dev
+        <section className="fw-next">
+          <p className="fw-eyebrow">What comes next</p>
+          <h2>One win is a start. A routine is the point.</h2>
+          <p>
+            {FOUNDATIONS_NAME} takes one real task from your week and turns it into a checked,
+            repeatable routine over 12 short chapters: prompting, context, checking the work,
+            research, documents, and building your own assistant. No coding.
+          </p>
+          <Link href="https://aixdesign.dev/education/ai-foundations?utm_source=guide&utm_medium=guide&utm_campaign=first-win" className="fw-btn">
+            See {FOUNDATIONS_NAME}, {FOUNDATIONS_PRICE} →
           </Link>
-        </p>
+          <p className="fw-small">Chapter 1 is free: <Link href="https://aixdesign.dev/guide/thanks">watch it here</Link>.</p>
+        </section>
       </div>
-    </div>
+
+      <footer className="fw-foot">© 2026 AIxDesign · aixdesign.dev</footer>
+    </main>
   )
 }

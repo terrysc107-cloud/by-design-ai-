@@ -1,0 +1,476 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.794
+Welcome to AI Foundations. This is Chapter One: What
+
+00:00:03.794 --> 00:00:05.014
+AI Actually Is, and what it gets wrong.
+
+00:00:06.640 --> 00:00:08.754
+By the end of this course, you will have built a
+
+00:00:08.754 --> 00:00:09.586
+working AI assistant for a real task from
+
+00:00:10.560 --> 00:00:13.077
+your own week. It all starts here, with
+
+00:00:13.077 --> 00:00:14.192
+knowing what this thing actually is.
+
+00:00:15.400 --> 00:00:19.054
+Here's what we're covering. First, what AI is, in
+
+00:00:19.054 --> 00:00:19.997
+plain words. Then how a language
+
+00:00:21.440 --> 00:00:23.875
+model reads and writes. We'll look at what it's
+
+00:00:23.875 --> 00:00:24.865
+great at, and where it gets things wrong,
+
+00:00:26.000 --> 00:00:28.617
+because you need both. And we'll finish with your first
+
+00:00:28.617 --> 00:00:29.418
+weekly project, which sets up everything
+
+00:00:30.520 --> 00:00:33.040
+else in this course.
+
+00:00:33.040 --> 00:00:36.110
+Here's the thing. You are probably already using
+
+00:00:36.110 --> 00:00:37.184
+AI. The suggested reply in your email.
+
+00:00:38.540 --> 00:00:41.440
+The autocomplete on your phone. The voice assistant that
+
+00:00:41.440 --> 00:00:42.269
+sets your timer. What's new is that you
+
+00:00:43.460 --> 00:00:46.210
+can now talk to it in plain words and ask it to do
+
+00:00:46.210 --> 00:00:46.967
+real work. That's what this course
+
+00:00:48.080 --> 00:00:49.480
+is about.
+
+00:00:49.480 --> 00:00:53.426
+So, what is AI? In plain words, it's software that
+
+00:00:53.426 --> 00:00:54.995
+learns patterns from examples. Old software
+
+00:00:56.820 --> 00:01:00.771
+followed rules that a person wrote out, one by one.
+
+00:01:00.771 --> 00:01:01.925
+If this, then that. AI is different.
+
+00:01:03.560 --> 00:01:05.874
+You show it a huge number of examples, and it
+
+00:01:05.874 --> 00:01:06.806
+learns the patterns on its own. And the
+
+00:01:07.880 --> 00:01:11.960
+more examples it sees, the better those patterns get.
+
+00:01:11.960 --> 00:01:14.876
+The kind of AI you'll use in this course is
+
+00:01:14.876 --> 00:01:16.133
+called a large language model. ChatGPT,
+
+00:01:17.520 --> 00:01:20.596
+Claude, and Gemini are all built on one. It was
+
+00:01:20.596 --> 00:01:21.847
+trained on a huge amount of written text.
+
+00:01:23.280 --> 00:01:26.114
+You type a request in plain words, and it writes
+
+00:01:26.114 --> 00:01:27.025
+back. And here's the important part.
+
+00:01:28.240 --> 00:01:31.229
+It writes back one small piece at a time, each piece
+
+00:01:31.229 --> 00:01:32.038
+chosen because it's the most likely
+
+00:01:33.240 --> 00:01:35.800
+thing to come next.
+
+00:01:35.800 --> 00:01:38.486
+Those small pieces have a name. They're called
+
+00:01:38.486 --> 00:01:39.614
+tokens. Before a model reads anything, it
+
+00:01:40.880 --> 00:01:43.903
+cuts the text into tokens. A token can be a whole
+
+00:01:43.903 --> 00:01:44.762
+word, part of a word, or even just
+
+00:01:46.000 --> 00:01:49.000
+a comma. In English, a token works out to roughly
+
+00:01:49.000 --> 00:01:49.775
+three quarters of a word. You'll
+
+00:01:50.960 --> 00:01:53.333
+hear the word token a lot, because it's also how
+
+00:01:53.333 --> 00:01:54.267
+these tools measure how much you can send
+
+00:01:55.360 --> 00:01:58.200
+and how much it costs.
+
+00:01:58.200 --> 00:02:01.490
+This is a real tokenizer, splitting real sentences.
+
+00:02:01.490 --> 00:02:02.714
+Each color is one token. Look at the first
+
+00:02:04.200 --> 00:02:07.360
+sentence. Nine everyday words, eleven tokens.
+
+00:02:07.360 --> 00:02:08.733
+Common words get one token each. Now look
+
+00:02:10.240 --> 00:02:14.001
+at the second. Only five words, but also eleven tokens.
+
+00:02:14.001 --> 00:02:15.063
+Unbelievably gets chopped into pieces,
+
+00:02:16.600 --> 00:02:19.590
+and so does autoclave, because the model sees those
+
+00:02:19.590 --> 00:02:20.503
+words less often. Different tools cut
+
+00:02:21.760 --> 00:02:26.280
+text a little differently, but the idea is the same everywhere.
+
+00:02:26.280 --> 00:02:29.173
+If you remember one thing from this chapter, make it
+
+00:02:29.173 --> 00:02:29.956
+this. A language model predicts the
+
+00:02:31.120 --> 00:02:34.847
+next piece of text. It does not look the answer up. So
+
+00:02:34.847 --> 00:02:35.885
+when it answers you, the answer comes
+
+00:02:37.400 --> 00:02:40.008
+from one of three places. What it learned in
+
+00:02:40.008 --> 00:02:41.094
+training. What you give it in the chat,
+
+00:02:42.320 --> 00:02:45.655
+like your notes or a file. Or, only if the tool
+
+00:02:45.655 --> 00:02:46.811
+has a search step turned on, pages it
+
+00:02:48.280 --> 00:02:50.952
+looks up for you. Without that search step, it
+
+00:02:50.952 --> 00:02:51.951
+isn't checking a database or reading a
+
+00:02:53.160 --> 00:02:57.320
+website. It's writing what sounds most likely.
+
+00:02:57.320 --> 00:03:00.273
+So how did it learn those patterns? In two big
+
+00:03:00.273 --> 00:03:01.467
+steps. First, it read an enormous amount
+
+00:03:02.840 --> 00:03:05.808
+of text and learned how language fits together. Then
+
+00:03:05.808 --> 00:03:06.686
+it was trained to follow instructions
+
+00:03:07.920 --> 00:03:10.920
+and be helpful, so it answers your request instead
+
+00:03:10.920 --> 00:03:11.707
+of just rambling on. And one more
+
+00:03:12.900 --> 00:03:15.672
+thing to know. Its knowledge stops at a training
+
+00:03:15.672 --> 00:03:16.763
+cutoff date. Anything that happened after
+
+00:03:18.040 --> 00:03:22.880
+that, it simply never saw, unless the tool lets it search.
+
+00:03:22.880 --> 00:03:25.643
+Here's proof that it's predicting, not looking things
+
+00:03:25.643 --> 00:03:26.402
+up. This is the exact same question,
+
+00:03:27.520 --> 00:03:31.051
+asked twice, one right after the other. Read the two
+
+00:03:31.051 --> 00:03:32.187
+answers. Same meaning, different words.
+
+00:03:33.700 --> 00:03:36.229
+If it were reading from a stored answer, you'd get
+
+00:03:36.229 --> 00:03:37.025
+the same thing both times. You'll see
+
+00:03:38.100 --> 00:03:41.003
+this in ChatGPT, Gemini, any of them. And notice
+
+00:03:41.003 --> 00:03:41.936
+that both answers say the same thing
+
+00:03:43.180 --> 00:03:46.300
+at the end. Check its work.
+
+00:03:46.300 --> 00:03:49.271
+So what is it great at? Drafting. Emails, posts,
+
+00:03:49.271 --> 00:03:50.227
+replies. Summarizing a long document
+
+00:03:51.500 --> 00:03:53.828
+into the part you actually need. Rewriting something
+
+00:03:53.828 --> 00:03:54.488
+for a different reader, like turning
+
+00:03:55.440 --> 00:03:57.622
+a technical note into something a customer
+
+00:03:57.622 --> 00:03:58.831
+understands. Turning messy notes into a clean
+
+00:03:59.960 --> 00:04:02.836
+list. And explaining something new to you, step by
+
+00:04:02.836 --> 00:04:03.820
+step, as many times as you need. Notice
+
+00:04:05.080 --> 00:04:09.200
+a pattern? It's all words in, words out.
+
+00:04:09.200 --> 00:04:11.936
+Now the other side. It can give you a confident
+
+00:04:11.936 --> 00:04:13.133
+answer that is simply false. It can make up
+
+00:04:14.440 --> 00:04:17.646
+sources, names, and numbers that look completely real.
+
+00:04:17.646 --> 00:04:18.696
+It can be out of date on anything recent.
+
+00:04:20.080 --> 00:04:22.613
+And it knows nothing about your business, your
+
+00:04:22.613 --> 00:04:23.598
+customers, or how you like things done,
+
+00:04:24.760 --> 00:04:26.200
+until you tell it.
+
+00:04:26.200 --> 00:04:29.482
+That last one is the reason this course exists. When
+
+00:04:29.482 --> 00:04:30.494
+an AI tool states something false with
+
+00:04:31.880 --> 00:04:35.331
+total confidence, that's called a hallucination. And
+
+00:04:35.331 --> 00:04:36.441
+here's the trap. The writing is smooth,
+
+00:04:37.920 --> 00:04:41.098
+so it feels right. But fluent is not the same as
+
+00:04:41.098 --> 00:04:42.255
+correct. A well-written wrong answer is
+
+00:04:43.680 --> 00:04:45.720
+still wrong.
+
+00:04:45.720 --> 00:04:48.424
+Let's check your understanding. A coworker tells
+
+00:04:48.424 --> 00:04:49.219
+you, I asked the AI, and it looked
+
+00:04:50.340 --> 00:04:52.828
+up the answer. What's most likely really
+
+00:04:52.828 --> 00:04:54.166
+happening? Pause the video and think about
+
+00:04:55.440 --> 00:04:58.758
+it. Here's the answer. Unless that tool ran a
+
+00:04:58.758 --> 00:05:00.041
+search, it didn't look anything up. It
+
+00:05:01.560 --> 00:05:03.987
+predicted an answer that sounds right, based on
+
+00:05:03.987 --> 00:05:04.900
+patterns from its training. It might be
+
+00:05:06.000 --> 00:05:10.680
+right. It might not. Which is exactly why you check.
+
+00:05:10.680 --> 00:05:13.301
+So here's the mindset I want you to carry through
+
+00:05:13.301 --> 00:05:14.046
+this course. Treat AI like a smart
+
+00:05:15.120 --> 00:05:18.434
+new hire on their first day. Fast, well read, and
+
+00:05:18.434 --> 00:05:19.650
+eager to help. But on day one, they know
+
+00:05:21.140 --> 00:05:24.320
+nothing about your work. So you do what you'd do with
+
+00:05:24.320 --> 00:05:25.194
+any new hire. You give them context,
+
+00:05:26.480 --> 00:05:28.701
+and you check their work. Get those two habits
+
+00:05:28.701 --> 00:05:29.633
+right, and everything else in this course
+
+00:05:30.680 --> 00:05:32.600
+builds on them.
+
+00:05:32.600 --> 00:05:35.333
+A quick word on keeping it safe. Never paste
+
+00:05:35.333 --> 00:05:36.562
+passwords or account numbers into a chat.
+
+00:05:37.880 --> 00:05:40.040
+Keep patient and customer details out of it. Most
+
+00:05:40.040 --> 00:05:40.803
+chat tools have a setting about whether
+
+00:05:41.760 --> 00:05:43.927
+your conversations can be used to train future
+
+00:05:43.927 --> 00:05:44.941
+models, so find that setting in the tool you
+
+00:05:46.000 --> 00:05:49.542
+use and decide on purpose. And the simple
+
+00:05:49.542 --> 00:05:50.874
+rule. When in doubt, leave it out.
+
+00:05:52.480 --> 00:05:56.400
+Alright. Time for your weekly project.
+
+00:05:56.400 --> 00:05:59.781
+In this chapter's project, you find your one task.
+
+00:05:59.781 --> 00:06:00.712
+First, list ten tasks you actually
+
+00:06:02.080 --> 00:06:05.339
+did in the last week. Real ones. Answering the same
+
+00:06:05.339 --> 00:06:06.291
+customer question, writing up notes,
+
+00:06:07.640 --> 00:06:10.831
+chasing an invoice, posting an update. Then score
+
+00:06:10.831 --> 00:06:11.867
+each one using three questions, which
+
+00:06:13.240 --> 00:06:16.537
+you'll see on the next slide. Then pick one task.
+
+00:06:16.537 --> 00:06:17.563
+That one task is what you'll work on
+
+00:06:18.960 --> 00:06:21.595
+for the rest of this course, chapter by chapter,
+
+00:06:21.595 --> 00:06:22.670
+until it's a checked routine you run every
+
+00:06:23.900 --> 00:06:25.700
+week.
+
+00:06:25.700 --> 00:06:29.009
+Here are the three questions. First, does it repeat
+
+00:06:29.009 --> 00:06:29.933
+every week? Repeating work pays you
+
+00:06:31.280 --> 00:06:35.156
+back every single time. Second, is it mostly words?
+
+00:06:35.156 --> 00:06:36.440
+Remember, language models are strongest
+
+00:06:38.120 --> 00:06:41.345
+with text. Third, is it low risk if a draft is
+
+00:06:41.345 --> 00:06:42.600
+wrong? You'll always check it before it
+
+00:06:44.080 --> 00:06:47.216
+goes anywhere, but start with something where a mistake
+
+00:06:47.216 --> 00:06:48.139
+is cheap. Three yeses, and you've found
+
+00:06:49.440 --> 00:06:54.320
+your task. The full project sheet is right below this video.
+
+00:06:54.320 --> 00:06:57.154
+That's Chapter One. You now know what AI is, how
+
+00:06:57.154 --> 00:06:58.065
+it reads and writes, what it's great
+
+00:06:59.280 --> 00:07:02.196
+at, and where it goes wrong. Take the quiz below,
+
+00:07:02.196 --> 00:07:02.986
+do your project, and I'll see you
+
+00:07:04.160 --> 00:07:07.520
+in Chapter Two, where we pick the right tool for your task.
+

@@ -21,7 +21,7 @@ const CALL_URL = 'https://calendly.com/terrysc107/15-min-ai-discovery-call'
  * preview first. UTM-tagged so PostHog can attribute visits to this list.
  */
 const COURSE_URL =
-  `${SITE_URL}/education/ai-foundations?utm_source=email&utm_medium=email&utm_campaign=board-method-drip`
+  `${SITE_URL}/education/ai-foundations?utm_source=email&utm_medium=email&utm_campaign=first-win-drip`
 const COURSE_CTA = `Get ${FOUNDATIONS_NAME}, ${FOUNDATIONS_PRICE} →`
 
 /** The discovery call: the done-for-you path in stage 6. */
@@ -156,38 +156,36 @@ function unsubFooter(unsubscribeUrl: string): string {
 }
 
 // ── Guide delivery (sent immediately on signup) ─────────────────────────────
+/**
+ * Delivers the free Chapter 1 + "Your First AI Win" (replaced The Board Method
+ * 2026-12-16). The thanks page already showed both; this is the copy they can
+ * come back to, so it links the thanks page (the video) first.
+ */
 export function guideEmail(name: string): Email {
+  const thanksUrl = `${SITE_URL}/guide/thanks`
   const guideUrl = `${SITE_URL}/guide/read`
   const inner =
-    eyebrow('Your free guide') +
-    h1('The Board Method') +
-    lede(`Hey ${first(name)}, it's all yours. Seven pages, five steps.`) +
-    // The actual cover of the PDF below the button, so the thing they are about
-    // to download is the thing they can see.
-    figure(
-      `${SITE_URL}/guide-cover.png`,
-      'The Board Method: the cover of the seven-page guide',
-    ) +
-    p("Five steps to a small board of AI employees that read your real numbers on a schedule and hand you a decision: Charter, Floor, Run, Review, Promote.") +
-    primaryButton(GUIDE_PDF_URL, 'Download the PDF →') +
-    p(`Prefer to read it in your browser? <a href="${guideUrl}" style="color:${BLUE};text-decoration:underline;">Open the guide here</a>.`) +
-    p(`Over the next few weeks I'll send ${DRIP_TOTAL} short notes, each ending on the most common way that idea fails. No fluff.`) +
-    p(`And whenever you want a second set of eyes on your setup, grab a free 15-minute call:`) +
-    `<p style="margin:0 0 18px;"><a href="${CALL_URL}" style="color:${BLUE};font-size:14px;text-decoration:underline;">Book a free discovery call →</a></p>` +
+    eyebrow('Your free Chapter 1') +
+    h1('Your First AI Win') +
+    lede(`Hey ${first(name)}, here's everything in one place.`) +
+    figure(`${SITE_URL}/foundations/ch01-poster.jpg`, 'AI Foundations, Chapter 1: What AI Actually Is') +
+    p('<strong>Start with the guide</strong> if you have 15 minutes: pick one thing you have been putting off, paste one of three tested prompts, and check the answer like the boss.') +
+    primaryButton(guideUrl, 'Open Your First AI Win →') +
+    p(`Then watch <a href="${thanksUrl}" style="color:${BLUE};text-decoration:underline;">Chapter 1 (7 min)</a>: what AI actually is, and what it gets wrong. Prefer paper? <a href="${GUIDE_PDF_URL}" style="color:${BLUE};text-decoration:underline;">Download the PDF</a>.`) +
+    p(`Over the next three weeks I'll send ${DRIP_TOTAL} short notes, one useful habit each. No fluff.`) +
     p('— The AIxDesign team')
   return {
-    subject: 'Your guide: The Board Method',
+    subject: 'Your free Chapter 1 + First AI Win guide',
     html: wrap(inner),
     text: `Hey ${first(name)},
 
-Thanks for grabbing The Board Method: five steps to AI employees that start work without you.
+Here's everything in one place.
 
-Download the PDF: ${GUIDE_PDF_URL}
-Read it online: ${guideUrl}
+Your First AI Win (15 minutes, 3 tested prompts): ${guideUrl}
+Chapter 1, What AI Actually Is (7 min): ${thanksUrl}
+The guide as a PDF: ${GUIDE_PDF_URL}
 
-Over the next few days I'll send a couple of short, practical notes on putting AI to work in your business.
-
-Book a free 15-minute discovery call: ${CALL_URL}
+Over the next three weeks I'll send ${DRIP_TOTAL} short notes, one useful habit each.
 
 — The AIxDesign team`,
   }
@@ -419,107 +417,79 @@ Nothing goes out until you confirm approval on that page.
   return { subject, html: wrap(inner), text }
 }
 
-// ── Drip sequence (stages 1..4) ─────────────────────────────────────────────
-/**
- * The illustration each stage carries.
- *
- * Stages 1 to 4 are the four ideas the guide illustrates, so each shows the
- * real board file it is about: the same rendered artifact the web guide and the
- * PDF use, because the guide's whole claim is that this is plain markdown you
- * can read. Stages 5 and 6 are the asks rather than the teaching and have no
- * honest picture, so they carry none rather than a decorative one.
- */
-const DRIP_FIGURE: Record<number, { src: string; alt: string }> = {
-  // NO CAPTION FIELD. These renders already have their caption baked into the
-  // image, so adding one below printed it twice. The same mistake shipped in
-  // the PDF and was caught on a visual pass; it is invisible in the source.
-  1: { src: '/guide/01-charter.png', alt: 'A CHARTER.md file with the disposition line highlighted. Disposition is the line that decides close calls.' },
-  2: { src: '/guide/02-floor.png', alt: 'A GOALS.md file showing a floor rather than a target. A floor is a number the month can fall below.' },
-  3: { src: '/guide/03-run.png', alt: 'A scheduled run, and the check that notices when it stops. A run that nobody verifies is a run that can stop.' },
-  4: { src: '/guide/04-review.png', alt: 'A board meeting with each claim traced to its source.' },
-}
-
+// ── Drip sequence ───────────────────────────────────────────────────────────
 type DripDef = { subject: string; heading: string; body: string[]; cta: string; ctaUrl?: string }
 
 /**
- * THE DRIP — four emails at days 2, 4, 7, 10 after the guide.
+ * THE DRIP: six emails at days 2, 4, 7, 10, 14, 21 after the free Chapter 1.
  *
- * REWRITTEN. The previous sequence sold speed-to-lead automation and pointed
- * every CTA at a discovery call. Two problems: it taught a different product to
- * the one we now sell, and it leaned on borrowed statistics ("21x more likely")
- * that we cannot source.
- *
- * These four teach one idea each, drawn from the guide, and each ends on the
- * single most common way that idea fails. The call stays available as the
- * secondary path for anyone who would rather talk, but the primary CTA is now
- * the course, because that is what the guide is the front of.
- *
- * `ctaUrl` is per-stage so a sequence can point somewhere other than the call.
+ * REWRITTEN 2026-12-16 with the lead magnet. Each teaches one habit from AI
+ * Foundations (Ch1, 3, 4, 6, 10) and ends on one thing to try, so a reader who
+ * never buys still gets something. CTAs 1 to 5 go to the course sales page;
+ * stage 6 is the done-for-you call. No stats, no invented stories.
  */
 const DRIP_CONTENT: Record<number, DripDef> = {
   1: {
-    subject: 'The line that decides whether your AI is useful',
-    heading: 'Write the disposition line first.',
+    subject: 'It sounds sure. That is not the same as right.',
+    heading: 'AI predicts. It does not know.',
     body: [
-      'You read the guide, so you know a charter is who a seat <em>is</em> rather than what you asked it this time. Five sections. The one that does almost all the work is disposition.',
-      'Responsibilities tell a seat what to work on. Disposition tells it how to decide when two reasonable options conflict, which is most of the job. Weak disposition is a list of adjectives: thoughtful, strategic, detail-oriented. Those describe nobody and change nothing.',
-      'Here is a real one: <strong>"Kills formats and campaigns that do not perform, including her own favourites."</strong> That last clause is the whole thing. It tells the seat that consistency with its own past recommendations is worth less than evidence, and that is a genuinely hard instruction that changes what it does.',
-      'Test yours: does it name something the seat will refuse, even when it would rather not? If not, write it again.',
+      'Chapter 1 covered this, and it is the habit that matters most: an AI chat tool writes the most likely next words, based on what it learned and what you gave it. It sounds just as confident when it is wrong as when it is right.',
+      'So treat it like a capable new hire on their first week. Quick, willing, and often good, but you check the work before it goes out, especially names, dates, and numbers.',
+      '<strong>Try this today:</strong> after your next answer, reply "What in that answer are you least sure about?" You will usually get a useful list.',
     ],
     cta: COURSE_CTA,
   },
   2: {
-    subject: 'Why your AI says everything looks fine',
-    heading: 'It has nothing to measure against.',
+    subject: 'The four parts of a prompt that works',
+    heading: 'Goal, context, format, and what to do when unsure.',
     body: [
-      'If your assistant has never flagged a problem, the usual explanation is not that it is agreeable or that the model is weak. It is that you gave it targets instead of floors.',
-      'A target is a thing to reach, so it functions as a ceiling: the number where attention stops. A floor is the minimum you would accept, the number below which the month went badly. Clearing a floor is silence. Being under it is the headline.',
-      'Without floors, no number can be off track, because there is no line to be under. Everything is fine because nothing is capable of being not fine.',
-      'This is a ten-minute fix and it changes every report you get afterwards. Pick your one number, and write down the lowest value you would honestly accept.',
+      'The three prompts in your guide all have the same shape. That is not an accident. Most weak answers come from a prompt missing one of four things.',
+      '<strong>Goal:</strong> what you want done. <strong>Context:</strong> the facts it cannot know. <strong>Format:</strong> what you want back, and how long. <strong>When unsure:</strong> "If something is unclear, list your guesses so I can correct them."',
+      'That last one is the one people skip, and it is what stops the AI quietly filling gaps with something plausible.',
+      '<strong>Try this today:</strong> take a prompt you used this week and add the missing part. Change one thing at a time so you can see what helped.',
     ],
     cta: COURSE_CTA,
   },
   3: {
-    subject: 'The failure nobody warns you about',
-    heading: 'Scheduled work dies silently.',
+    subject: 'Stop re-explaining yourself to AI',
+    heading: 'Write your context down once.',
     body: [
-      'Getting a run onto a schedule is the moment this stops being a chat window and starts being a system. It is also where the quiet failure lives.',
-      'A scheduled job that stops does not error. It simply produces nothing, and nothing is indistinguishable from a quiet week. I have watched a daily run die and go unnoticed for forty days, in a system that was otherwise working perfectly.',
-      'So the schedule is only half of it. The other half is a liveness check: something that notices the absence. The cheapest version is a line in your weekly review that reads "when did the last run actually happen?"',
-      'Set up one run this week. Then diary a reminder to confirm it fired. The second part is the part people skip.',
+      'If you start every chat by explaining what you do, who you work with, and how you like things written, you are doing the same work over and over.',
+      'Write a short brief instead: five or six lines on your work, your audience, your tone, and the facts that do not change. Paste it at the start of a chat, or save it in your tool\'s project or custom instructions so it is there every time.',
+      'Keep facts and preferences separate, and keep out anything private: no passwords, account numbers, or patient or customer details. A brief should be something you would be fine putting on a sticky note.',
+      '<strong>Try this today:</strong> write your five-line brief and use it in your next chat.',
     ],
     cta: COURSE_CTA,
   },
   4: {
-    subject: 'Four checks, under a minute',
-    heading: 'How to tell a useful run from a plausible one.',
+    subject: 'The only errors that matter',
+    heading: 'Critical or cosmetic: check in that order.',
     body: [
-      'Your board will produce something articulate every time. Articulate is free. The failure mode is not gibberish, it is a confident paragraph that could be about any business and quietly is not about yours.',
-      'Four checks. Does every claim trace to a number in your files? Did it name what it did not have, instead of filling the gap? Is it consistent with what you already decided? Could you act on it today?',
-      'The one that usually fails is the second. Left alone, an assistant asked to analyse a business with a hole in the data will produce something reasonable-sounding to fill it. It is not lying, it is completing a pattern, and a plausible number looks exactly like a real one on the page.',
-      'The fix is one line in your brief: <strong>if a number you need is missing, say it is missing, do not estimate it.</strong> Three of those four failures are fixed by a sentence.',
+      'Reading AI output carefully is tiring if every comma feels like a problem. It gets easier with one split.',
+      '<strong>Critical</strong> errors would cause harm or a wrong action if they went out: a wrong name, date, or number; an invented source or quote; private data; a promise or deadline nobody agreed to. <strong>Cosmetic</strong> is everything else: tone, length, layout.',
+      'One critical error means it is not done, however good the rest reads. Cosmetic issues can wait, or be fixed with one follow-up.',
+      '<strong>Try this today:</strong> before you send anything AI helped write, scan only for critical errors first. It takes about a minute.',
     ],
     cta: COURSE_CTA,
   },
   5: {
-    subject: 'Start with one task',
-    heading: 'A board is built from routines you trust.',
+    subject: 'From one good answer to a routine',
+    heading: 'The win you repeat is the one that pays.',
     body: [
-      'You have the five steps now. The people who get a board running are not the ones with the cleverest prompts. They are the ones who already have one or two small AI routines they trust, because they know how to check the output.',
-      'If that is not you yet, start there. That is what AI Foundations is for: 12 short narrated chapters that take one real task from your week and turn it into a checked, repeatable routine in ChatGPT, Claude, or Gemini.',
-      'No coding, and you work on your own task the whole way through, not a worked example. The checking habits from email four are a core part of it.',
-      `It is ${FOUNDATIONS_PRICE}, one time. If you already run routines like that, skip it. The board is the next step and the guide has what you need.`,
+      'One good answer saves you one afternoon. The real value is a task you do every week, set up so AI does the first draft and you do a quick, reliable check.',
+      'A routine has six parts: what starts it, what goes in, the AI step, your review, what comes out, and when to stop and do it by hand. Write those down and the task stops depending on your memory or your mood.',
+      `That is what AI Foundations builds, one chapter at a time: 12 short chapters that take one real task from your week and turn it into a checked, repeatable routine in ChatGPT, Claude, or Gemini. You work on your own task the whole way through. ${FOUNDATIONS_PRICE}, one time, no coding.`,
     ],
     cta: COURSE_CTA,
   },
   6: {
     subject: 'Learn it, or have it built',
-    heading: 'Both are fine. They are the same system.',
+    heading: 'Both are fine.',
     body: [
       'This is the last of these, so here is the honest summary.',
-      `If you have the time and want the skill, build it yourself. The method is the whole point and you keep it. The guide and these emails are the method; ${FOUNDATIONS_NAME} is the starting point if you are newer to AI.`,
-      'If what you actually need is the system running by next quarter, that is the other half of what we do. We find the one bottleneck costing you the most time, design the system that removes it, and build it with you. You get a working board wired to your real data and documentation your team can maintain.',
-      'Deciding the build is not the best use of your time is not a failed attempt at learning it. It is a reasonable read of what your weeks look like. The call is free either way and there is nothing to prepare.',
+      `If you want the skill, learn it. ${FOUNDATIONS_NAME} is the self-paced way, and these notes are a fair sample of how it teaches.`,
+      'If what you need is a working system in your business soon, that is the other half of what we do. We find the one bottleneck costing you the most time, design the system that removes it, and build it with you.',
+      'Deciding the build is not the best use of your time is a reasonable read of what your weeks look like. The call is free either way and there is nothing to prepare.',
     ],
     cta: 'Book a discovery call →',
     ctaUrl: DISCOVERY_CALL_URL,
@@ -529,14 +499,11 @@ const DRIP_CONTENT: Record<number, DripDef> = {
 export function dripEmail(stage: number, name: string, unsubscribeUrl: string): Email {
   const def = DRIP_CONTENT[stage]
   if (!def) throw new Error(`No drip content for stage ${stage}`)
-  const fig = DRIP_FIGURE[stage]
   const inner =
-    eyebrow(`The Board Method · ${stage} of ${DRIP_TOTAL}`) +
+    eyebrow(`AI Foundations, free series · ${stage} of ${DRIP_TOTAL}`) +
     h1(def.heading) +
     lede(`Hey ${first(name)},`) +
-    def.body.slice(0, 1).map(p).join('') +
-    (fig ? figure(`${SITE_URL}${fig.src}`, fig.alt) : '') +
-    def.body.slice(1).map(p).join('') +
+    def.body.map(p).join('') +
     primaryButton(def.ctaUrl ?? COURSE_URL, def.cta) +
     p('— The AIxDesign team')
   const text = `Hey ${first(name)},

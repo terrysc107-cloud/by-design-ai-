@@ -74,11 +74,9 @@ export async function POST(req: NextRequest) {
      * cron reads bda_leads exclusively. So a newsletter signup got one welcome
      * email and then silence forever, while the identical person who typed
      * their email into the guide form got the PDF plus a six-part sequence that
-     * runs course -> Build Lab -> consulting. Three entry points (the footer,
-     * /newsletter and the header link) collected an email and dropped it.
-     *
-     * The Board Method sequence is the best writing on this site and a
-     * newsletter subscriber is exactly who it is for.
+     * runs course -> consulting. Three entry points (the footer, /newsletter
+     * and the header link) collected an email and dropped it. A newsletter
+     * subscriber is exactly who that sequence is for.
      *
      * `ignoreDuplicates: true` matters: someone who took the guide first
      * already has a bda_leads row with a drip_stage partway through the

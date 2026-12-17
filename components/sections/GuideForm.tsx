@@ -87,7 +87,7 @@ export default function GuideForm({
         disabled={status === 'loading' || status === 'done'}
         className="cta-btn px-8 py-4 text-[11px] tracking-widest disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {status === 'loading' ? 'Sending…' : status === 'done' ? 'Taking you there…' : 'Send me the guide →'}
+        {status === 'loading' ? 'Sending…' : status === 'done' ? 'Taking you there…' : 'Get Chapter 1 free →'}
       </button>
       {status === 'error' && (
         <p role="alert" className="text-red-400 text-xs">
@@ -95,7 +95,7 @@ export default function GuideForm({
         </p>
       )}
       <p className="text-white/30 text-xs leading-relaxed">
-        The guide, then a short series on the parts people get stuck on. Unsubscribe any time.{' '}
+        Chapter 1 and the guide, then six short emails with one AI habit each. Unsubscribe any time.{' '}
         <a href="/privacy">Privacy policy</a>.
       </p>
     </form>

@@ -1,145 +1,84 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FOUNDATIONS_NAME, FOUNDATIONS_PRICE, LIVE_LAB_DATE, LIVE_LAB_PRICE, labWaitlistUrl } from '@/lib/education'
+import { FOUNDATIONS_NAME, FOUNDATIONS_PRICE } from '@/lib/education'
 import { DISCOVERY_CALL_URL } from '@/lib/cta'
 import '../guide.css'
 
 export const metadata: Metadata = {
-  title: 'Your guide is on its way | AIxDesign',
-  description: 'The Board Method is in your inbox. Here is what comes after it.',
-  // Nobody should reach this from search: it is a post-conversion page and it
-  // reads as nonsense without the conversion.
+  title: 'Chapter 1 and your guide | AIxDesign',
+  description: 'Chapter 1 of AI Foundations and Your First AI Win.',
+  // A post-signup page: it reads as nonsense from search.
   robots: { index: false, follow: false },
 }
 
 /**
- * The moment right after someone converts.
+ * Where the guide form lands. This page IS the delivery: the video and the
+ * PDF are here, not only in the email, because email is the step most likely
+ * to fail and this person already gave us their address.
  *
- * Until this page existed, submitting the guide form swapped the form for one
- * line of text offering a link to the web version of the thing they had just
- * been emailed. That is the highest-intent moment in the entire funnel and it
- * asked for nothing.
- *
- * A real URL rather than an inline success state, for three reasons: the
- * homepage section and the exit-intent modal can both land here instead of
- * each growing their own upsell, it is measurable as a conversion, and it is
- * where a social post's link naturally ends up once someone acts on it.
- *
- * THE PDF LINK IS HERE, not just in the email. Email delivery is the single
- * most likely thing to fail or get filtered, and a person who never receives it
- * has already given us their address. Do not make the download conditional on
- * the email arriving.
- *
- * ORDERED CHEAPEST FIRST on purpose. Someone who just traded an email for a PDF
- * has told you exactly how much commitment they are ready for, and it is not a
- * $997 cohort. The call sits last because it is the largest ask, not because it
- * matters least.
+ * Ordered: do the win first (15 min), then watch Chapter 1, then the course.
+ * The course is the only paid ask on the page.
  */
 export default function GuideThanksPage() {
   return (
-    <main className="guide-page guide-thanks min-h-screen bg-white">
-      <div className="bg-zinc-950 text-white px-6 pt-20 pb-16">
-        <div className="max-w-2xl mx-auto">
-          <p className="text-amber-500 text-[10px] tracking-[0.4em] uppercase font-medium mb-6">
-            You&apos;re in
+    <main className="guide-page fw min-h-screen">
+      <header className="fw-hero">
+        <div className="fw-wrap">
+          <p className="fw-eyebrow">You&apos;re in</p>
+          <h1>Here&apos;s Chapter 1 and your guide.</h1>
+          <p className="fw-lede">
+            A copy is on its way to your inbox, so you can come back to it. Start with the guide
+            if you have 15 minutes right now; it gets you a real result today.
           </p>
-          <h1 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] mb-5">
-            The Board Method is on its way.
-          </h1>
-          <p className="text-zinc-400 text-base md:text-lg leading-relaxed mb-8">
-            Check your inbox. If it has not arrived in a couple of minutes it is probably in
-            promotions or spam, so you can just take it directly.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="/guide.pdf"
-              className="inline-block rounded-xl bg-[#2878FF] text-white px-8 py-4 text-xs tracking-widest uppercase font-semibold hover:bg-white hover:text-[#09111F] transition-colors"
-            >
-              Download the PDF
-            </a>
-            <Link
-              href="/guide/read"
-              className="inline-block border border-zinc-700 text-zinc-300 px-8 py-4 text-xs tracking-widest uppercase hover:border-zinc-500 hover:text-white transition-colors"
-            >
-              Read it here
-            </Link>
+          <div className="fw-actions">
+            <Link href="/guide/read" className="fw-btn">Open Your First AI Win →</Link>
+            <a href="/guide.pdf" className="fw-btn fw-btn--ghost">Download the PDF</a>
           </div>
         </div>
+      </header>
+
+      <div className="fw-wrap fw-body">
+        <section>
+          <p className="fw-eyebrow">{FOUNDATIONS_NAME} · Chapter 1 · 7 min</p>
+          <h2>What AI actually is, and what it gets wrong</h2>
+          <p>
+            Why it sounds confident when it is wrong, what it knows versus what you give it, and
+            the mindset that makes it useful: treat it like a capable new hire whose work you check.
+          </p>
+          <video
+            className="fw-video"
+            controls
+            preload="metadata"
+            playsInline
+            poster="/foundations/ch01-poster.jpg"
+          >
+            <source src="/foundations/ch01-lecture.mp4" type="video/mp4" />
+            <track kind="captions" src="/foundations/ch01-lecture.vtt" srcLang="en" label="English" default />
+          </video>
+        </section>
+
+        <section className="fw-next">
+          <p className="fw-eyebrow">The other 11 chapters</p>
+          <h2>Turn one task into a routine you trust.</h2>
+          <p>
+            Chapter 1 ends with picking one real task from your week. The rest of the course turns
+            it into a checked, repeatable routine: prompting, context and files, custom
+            instructions, checking the work, research, documents, and your own assistant. Works in
+            ChatGPT, Claude, or Gemini. No coding.
+          </p>
+          <Link href="/education/ai-foundations?utm_source=guide&utm_medium=thanks&utm_campaign=first-win" className="fw-btn">
+            Get {FOUNDATIONS_NAME}, {FOUNDATIONS_PRICE} →
+          </Link>
+          <p className="fw-small">One-time payment. Self-paced.</p>
+        </section>
+
+        <p className="fw-small">
+          Rather have it built for you?{' '}
+          <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Book a free 15-minute call</a>.
+        </p>
       </div>
 
-      <div className="px-6 py-20">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-semibold text-zinc-900 tracking-tight">
-            What comes after the guide
-          </h2>
-          <p className="text-zinc-600 text-sm md:text-base leading-relaxed mt-4">
-            The guide is the shape of the system. These are the three ways people actually get one
-            running. Over the next couple of weeks I will send you the parts that trip most people
-            up, so you can also just read those and do nothing else.
-          </p>
-
-          <div className="mt-10 flex flex-col divide-y divide-zinc-200 border-t border-b border-zinc-200">
-            <div className="py-7 flex flex-col gap-2">
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <h3 className="text-lg font-semibold text-zinc-900">{FOUNDATIONS_NAME}</h3>
-                <span className="text-amber-700 text-sm font-medium">{FOUNDATIONS_PRICE} one-time</span>
-              </div>
-              <p className="text-zinc-600 text-sm leading-relaxed">
-                The self-paced beginner course. 12 short chapters with real projects: turn one task
-                from your week into a checked, repeatable AI routine. No coding.
-              </p>
-              <Link
-                href="/education/ai-foundations"
-                className="text-amber-700 text-sm font-medium underline underline-offset-4 hover:text-amber-800 w-fit mt-1"
-              >
-                See the course →
-              </Link>
-            </div>
-
-            <div className="py-7 flex flex-col gap-2">
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <h3 className="text-lg font-semibold text-zinc-900">The Build Lab</h3>
-                {LIVE_LAB_PRICE && (
-                  <span className="text-amber-700 text-sm font-medium">{LIVE_LAB_PRICE}</span>
-                )}
-              </div>
-              <p className="text-zinc-600 text-sm leading-relaxed">
-                A live cohort in a small group, building your board on your own numbers.
-                {LIVE_LAB_DATE ? ` Runs ${LIVE_LAB_DATE}.` : ''}
-              </p>
-              <a
-                href={labWaitlistUrl('guide-thanks-lab')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-amber-700 text-sm font-medium underline underline-offset-4 hover:text-amber-800 w-fit mt-1"
-              >
-                See how it runs →
-              </a>
-            </div>
-
-            <div className="py-7 flex flex-col gap-2">
-              <h3 className="text-lg font-semibold text-zinc-900">Have it built with you</h3>
-              <p className="text-zinc-600 text-sm leading-relaxed">
-                We find the bottleneck costing you the most time, design the system that removes
-                it, and build it with you. Starts with a free fifteen-minute call and there is
-                nothing to prepare.
-              </p>
-              <a
-                href={DISCOVERY_CALL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-amber-700 text-sm font-medium underline underline-offset-4 hover:text-amber-800 w-fit mt-1"
-              >
-                Book a call →
-              </a>
-            </div>
-          </div>
-
-          <p className="text-zinc-500 text-xs leading-relaxed mt-8">
-            None of these is required to use the guide. It works on its own and always will.
-          </p>
-        </div>
-      </div>
+      <footer className="fw-foot">© 2026 AIxDesign · aixdesign.dev</footer>
     </main>
   )
 }
