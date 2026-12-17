@@ -772,9 +772,9 @@ Design content.
 _Current repo state, refreshed automatically. This block is replaced, never appended —
 it is not a handoff. Real checkpoints live above, newest first._
 
-- Updated: 2026-12-16 15:21:20 EST
-- Branch: feat/promo-ready
-- Last commit: 8219beb Handoff: promo-ready site
+- Updated: 2026-12-16 19:37:41 EST
+- Branch: feat/emails-foundations
+- Last commit: 56486bb Emails: drip and waitlists sell AI Foundations instead of My AI Board
 - Working tree: 1 uncommitted file(s)
 
 <!-- END AUTO-STATE -->

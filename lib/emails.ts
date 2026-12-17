@@ -202,6 +202,7 @@ export function newsletterWelcomeEmail(name: string | undefined, unsubscribeUrl:
     p("Thanks for subscribing. Roughly once a week I'll send one short, practical note on putting AI and automation to work in a business like yours — real moves, no hype, no filler.") +
     p('Want a head start? Grab the free guide — the 10 things in your business you should never do manually:') +
     primaryButton(`${SITE_URL}/guide`, 'Read the Guide →') +
+    p(`New to AI? <a href="${COURSE_URL}" style="color:${BLUE};text-decoration:underline;">${FOUNDATIONS_NAME}</a> is the place to start: 12 short chapters that turn one real task from your week into a checked, repeatable routine. ${FOUNDATIONS_PRICE}, one time.`) +
     p('And whenever you want a second set of eyes on your setup, book a free 15-minute call:') +
     `<p style="margin:0 0 18px;"><a href="${CALL_URL}" style="color:${BLUE};font-size:14px;text-decoration:underline;">Book a free discovery call →</a></p>` +
     p('— The AIxDesign team')
@@ -210,6 +211,7 @@ export function newsletterWelcomeEmail(name: string | undefined, unsubscribeUrl:
 Thanks for subscribing. About once a week I'll send one short, practical note on putting AI and automation to work in a business like yours — real moves, no hype.
 
 Read the free guide: ${SITE_URL}/guide
+New to AI? Start with ${FOUNDATIONS_NAME} (${FOUNDATIONS_PRICE}): ${COURSE_URL}
 Book a free 15-minute call: ${CALL_URL}
 
 — The AIxDesign team
