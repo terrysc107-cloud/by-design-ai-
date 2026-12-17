@@ -3,7 +3,7 @@
 **Post from Terry's personal profile.** Postiz only has the XdesignAI company page connected, and company pages reach far fewer people. Either connect the personal profile in Postiz (Add channel → LinkedIn, not LinkedIn Page) or paste these by hand.
 
 **Link:** put it in the first comment rather than the post body (common practice; LinkedIn tends to show posts with outside links to fewer people). Use the tagged link for each post so we can see which one works:
-`https://aixdesign.dev/guide?utm_source=linkedin&utm_medium=social&utm_campaign=batch1&utm_content=postN`
+`https://aixdesign.dev/chapter-1?utm_source=linkedin&utm_medium=social&utm_campaign=batch1&utm_content=postN`
 
 **Cadence:** Tue / Wed / Thu, two weeks. Reply to every comment in the first hour.
 
@@ -78,7 +78,7 @@ The last line is the one that matters. It stops the AI from quietly filling gaps
 
 Then check it: every name, date, and number. Send one follow-up to fix what's off.
 
-Two more tested prompts (the email you keep avoiding, a confusing document) are in the free guide. Link in the comments.
+Two more tested prompts (the email you keep avoiding, a confusing document) come with free Chapter 1 of my course. Link in the comments.
 
 *Facts: prompt is verbatim from the course; tested in ChatGPT 10/25.*
 
@@ -124,7 +124,7 @@ Use first names or placeholders. "Client A." "My manager." The AI does the same 
 
 A setting that says your chats won't be used for training is not the same as permission to paste anything.
 
-It's in the free starter guide too, right at the top. Link in the comments.
+It comes with free Chapter 1 of my course, right at the top. Link in the comments.
 
 *Facts: none beyond Terry's healthcare background.*
 
@@ -151,6 +151,6 @@ Without them, AI will happily invent a deadline or a promise you never made, and
 
 Send it to yourself first. Check every name and date. Then send it for real.
 
-More prompts like this in the free guide plus Chapter 1. Link in the comments.
+More prompts like this come with free Chapter 1. Link in the comments.
 
 *Facts: prompt is verbatim from the course.*
