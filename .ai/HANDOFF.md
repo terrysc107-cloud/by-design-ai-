@@ -1,4 +1,19 @@
 ---
+## 2026-12-16 (late) — Free Chapter 1 lead magnet + LinkedIn batch 1 (PR #35, branch feat/chapter1-lead-magnet) — Claude
+- **Merged earlier today:** #33 (email series sells AI Foundations) and #34 (welcome email line).
+- **Finding:** bda_subscribers and bda_leads each have 2 rows. The list is empty, so traffic is the bottleneck.
+- **PR #35 (OPEN, waiting on Terry):**
+  - /guide now offers the free Chapter 1 video plus "Your First AI Win" (from aixdesign-courses ch00/first-win.md) instead of The Board Method.
+  - /guide/read is the guide and is what /guide.pdf is printed from (`node scripts/render-guide-pdf.mjs <base>`, which also renders guide-og.png).
+  - /guide/thanks shows the Chapter 1 video with captions.
+  - The guide email and 6-email series are rewritten as beginner habits.
+  - Board Method assets and design/guide-pdf are deleted.
+- **LinkedIn:** docs/marketing/linkedin-batch-1.md has 6 posts for Terry's personal profile, each with its facts to confirm. Postiz has only the XdesignAI company page.
+- **Checks:** tsc clean, build OK, check:claims ALL OK, 390px screenshots, PDF is 6 pages, video returns 200.
+- **Known:** the Chapter 1 video footer still says "AI by Design" (fix in the Phase 2 course polish).
+- **Next:** Terry reviews PR #35 and the posts, then merge. After that, set up GHL purchase → site conversion tracking.
+
+---
 ## 2026-12-16 — Emails sell AI Foundations (branch feat/emails-foundations) — Claude
 - **Context:** PR #32 merged (5cf1c47) and live-checked: 200s, /medical 308→/coaching, sitemap clean, claude-code noindex, Paper bg and no gold on home/blog/post/privacy/404. GHL checkout is LIVE; the 11/10 $47 sale was Terry's friend, who got access.
 - **Changed:** `lib/emails.ts` only.
@@ -772,9 +787,9 @@ Design content.
 _Current repo state, refreshed automatically. This block is replaced, never appended —
 it is not a handoff. Real checkpoints live above, newest first._
 
-- Updated: 2026-12-16 19:37:41 EST
-- Branch: feat/emails-foundations
-- Last commit: 56486bb Emails: drip and waitlists sell AI Foundations instead of My AI Board
-- Working tree: 1 uncommitted file(s)
+- Updated: 2026-12-16 19:43:28 EST
+- Branch: feat/welcome-foundations
+- Last commit: 5293112 Welcome email: point new subscribers at AI Foundations
+- Working tree: clean
 
 <!-- END AUTO-STATE -->
