@@ -61,3 +61,8 @@
 @media(max-width:600px){.hp h1{font-size:44px}.hp-groups{margin-top:50px}}
 .hp-hero h1{font-size:clamp(56px,6.4vw,96px)}
 .hp-hero-proof__result{display:none}
+.hp-industries{margin-top:34px;display:grid;gap:2px}
+.hp-industries small{margin-bottom:10px;color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hp-industries a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);color:var(--white);font-size:15px;font-weight:700}
+.hp-industries a:hover{color:var(--cyan)}
+.hp-operator .hp-split{align-items:start}

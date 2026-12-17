@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { bookDiscoveryCall } from '@/lib/cta'
 import FoundationsPromo from '@/components/sections/FoundationsPromo'
 import { FAQ, PROOF, SERVICE_AREA, SERVICE_GROUPS, STEPS } from '@/lib/services'
+import { INDUSTRIES } from '@/lib/industries'
 
 const Arrow = () => <span aria-hidden="true">↗</span>
 
@@ -143,7 +144,7 @@ export default function HomePreviewExperience() {
 
       <section className="hp-section hp-operator">
         <p className="hp-index hp-index--light">04 / Why AIxDesign</p>
-        <div className="hp-split"><h2>Philly-based.<br /><em>Built for you.</em></h2><div><p>Serving {SERVICE_AREA}.</p><ul><li>Philadelphia-based. You talk to the person who builds it.</li><li>Built around the tools you already use.</li><li>No tech to manage. One monthly bill covers the upkeep.</li><li>A monthly check-in on what is working and what is next.</li></ul></div></div>
+        <div className="hp-split"><h2>Philly-based.<br /><em>Built for you.</em></h2><div><p>Serving {SERVICE_AREA}.</p><ul><li>Philadelphia-based. You talk to the person who builds it.</li><li>Built around the tools you already use.</li><li>No tech to manage. One monthly bill covers the upkeep.</li><li>A monthly check-in on what is working and what is next.</li></ul><nav className="hp-industries" aria-label="Industries we work with"><small>Who we work with</small>{INDUSTRIES.map(i => <Link key={i.slug} href={`/philadelphia/${i.slug}`}>{i.audience} <Arrow /></Link>)}</nav></div></div>
       </section>
 
       <section className="bg-paper px-[22px] md:px-[6vw] py-14 md:py-20" aria-label="Learn AI yourself">

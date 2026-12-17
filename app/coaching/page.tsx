@@ -4,6 +4,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { DISCOVERY_CALL_URL } from '@/lib/cta'
 import { SERVICE_AREA, SERVICE_GROUPS, STEPS } from '@/lib/services'
+import { INDUSTRIES } from '@/lib/industries'
 import './coaching.css'
 
 const TITLE = 'Services: Web Design, AI Receptionist, Reviews & Automation | AIxDesign'
@@ -73,6 +74,9 @@ export default function CoachingPage() {
               </article>
             ))}
           </div>
+          <p className="ind-others">See what this looks like for {INDUSTRIES.map((i, n, all) => (
+            <span key={i.slug}><Link href={`/philadelphia/${i.slug}`}>{i.audience.toLowerCase()}</Link>{n < all.length - 1 ? ', ' : '.'}</span>
+          ))}</p>
         </div>
       </section>
 
