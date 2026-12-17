@@ -1,6 +1,7 @@
 import { SITE_URL } from './resend'
 import type { IntakeSubmission } from './ai-review'
 import { DRIP_TOTAL } from './drip'
+import { FOUNDATIONS_NAME, FOUNDATIONS_PRICE } from './education'
 
 // Current AIxDesign visual system. The blue/silver/ink palette supersedes
 // the legacy gold email direction; keep these values aligned with
@@ -14,29 +15,16 @@ const SLATE = '#526071'
 const CALL_URL = 'https://calendly.com/terrysc107/15-min-ai-discovery-call'
 
 /**
- * The course. Primary destination for the guide funnel, tagged so the course
- * side can attribute signups back to this list rather than guessing.
+ * The course: AI Foundations ($47, GHL). Primary destination for the guide
+ * funnel since 2026-12-16, when My AI Board (runyouraiboard.com) was hidden.
+ * Points at the sales page, not straight at checkout, so readers see the
+ * preview first. UTM-tagged so PostHog can attribute visits to this list.
  */
 const COURSE_URL =
-  'https://runyouraiboard.com/?utm_source=aixdesign.dev&utm_medium=email&utm_campaign=board-method-drip'
+  `${SITE_URL}/education/ai-foundations?utm_source=email&utm_medium=email&utm_campaign=board-method-drip`
+const COURSE_CTA = `Get ${FOUNDATIONS_NAME}, ${FOUNDATIONS_PRICE} →`
 
-/**
- * The Build Lab, and the discovery call. The two rungs the drip used to have no
- * path to.
- *
- * Stages 1 to 4 all ended at COURSE_URL, so the funnel ran guide -> course and
- * then simply stopped. Someone who read five emails, bought nothing, and was
- * plainly interested got no further ask, and someone who wanted it built for
- * them was never told that was an option.
- *
- * NO DATE IS WRITTEN INTO THE EMAIL. `/build-lab` renders the real date from
- * `ccc_lab_sessions`, so the link stays correct after this run sells out or
- * moves. An email that hardcodes "November 18" is wrong forever the moment the
- * cohort changes, and it would be a date this repo cannot verify.
- */
-const BUILD_LAB_URL =
-  'https://runyouraiboard.com/build-lab?utm_source=aixdesign.dev&utm_medium=email&utm_campaign=board-method-drip'
-
+/** The discovery call: the done-for-you path in stage 6. */
 const DISCOVERY_CALL_URL =
   'https://calendly.com/terrysc107/15-min-ai-discovery-call'
 
@@ -260,9 +248,9 @@ export function buildLabWaitlistEmail(name: string | undefined, unsubscribeUrl: 
       'There’s no date yet. That’s the honest answer: when there is one, you’ll hear before it goes anywhere else. Nothing has been charged and nothing is reserved — it’s a list, not a ticket.'
     ) +
     p(
-      'In the meantime, the self-paced course covers the same workflow and is complete on its own. You don’t need the Lab to finish it:'
+      'In the meantime, if you’re newer to AI, AI Foundations is the self-paced place to start: 12 short chapters that turn one real task from your week into a checked, repeatable routine.'
     ) +
-    primaryButton('https://runyouraiboard.com', 'See My AI Board →') +
+    primaryButton(COURSE_URL, 'See AI Foundations →') +
     p(
       'You’ll also get the weekly AIxDesign note — one short, practical read on putting AI to work in a business. Unsubscribe any time; it won’t affect your spot on the list.'
     ) +
@@ -275,7 +263,7 @@ The Build Lab is a live, small-group session where we build one real feature end
 
 There's no date yet. When there is one, you'll hear before it goes anywhere else. Nothing has been charged and nothing is reserved — it's a list, not a ticket.
 
-In the meantime, the self-paced course covers the same workflow and is complete on its own: https://runyouraiboard.com
+In the meantime, if you're newer to AI, AI Foundations is the self-paced place to start: ${COURSE_URL}
 
 You'll also get the weekly AIxDesign note. Unsubscribe any time; it won't affect your spot on the list.
 
@@ -298,9 +286,9 @@ export function aiFoundationsWaitlistEmail(name: string | undefined, unsubscribe
       'AI Foundations is a self-paced course: 12 short narrated chapters that take one real task from your week and turn it into a checked, repeatable routine in ChatGPT, Claude, or Gemini.'
     ) +
     p(
-      'Enrollment isn’t open yet. When it is, you’ll get one email with the link. Nothing has been charged and nothing is reserved. It’s a list, not a ticket.'
+      `Enrollment is open now: ${FOUNDATIONS_PRICE}, one time, and you keep access. Nothing has been charged by joining this list.`
     ) +
-    primaryButton('https://aixdesign.dev/education/ai-foundations', 'See what’s inside →') +
+    primaryButton(COURSE_URL, 'See what’s inside →') +
     p(
       'You’ll also get the weekly AIxDesign note, one short, practical read on putting AI to work. Unsubscribe any time.'
     ) +
@@ -311,9 +299,9 @@ You're on the AI Foundations list.
 
 AI Foundations is a self-paced course: 12 short narrated chapters that take one real task from your week and turn it into a checked, repeatable routine in ChatGPT, Claude, or Gemini.
 
-Enrollment isn't open yet. When it is, you'll get one email with the link. Nothing has been charged and nothing is reserved. It's a list, not a ticket.
+Enrollment is open now: ${FOUNDATIONS_PRICE}, one time. Nothing has been charged by joining this list.
 
-See what's inside: https://aixdesign.dev/education/ai-foundations
+See what's inside: ${COURSE_URL}
 
 You'll also get the weekly AIxDesign note. Unsubscribe any time.
 
@@ -322,7 +310,7 @@ The AIxDesign team
 Unsubscribe: ${unsubscribeUrl}`
   return {
     subject: 'You’re on the AI Foundations list',
-    html: wrap(inner, unsubFooter(unsubscribeUrl), 'You’ll hear first when enrollment opens.'),
+    html: wrap(inner, unsubFooter(unsubscribeUrl), 'Enrollment is open now.'),
     text,
   }
 }
@@ -476,7 +464,7 @@ const DRIP_CONTENT: Record<number, DripDef> = {
       'Here is a real one: <strong>"Kills formats and campaigns that do not perform, including her own favourites."</strong> That last clause is the whole thing. It tells the seat that consistency with its own past recommendations is worth less than evidence, and that is a genuinely hard instruction that changes what it does.',
       'Test yours: does it name something the seat will refuse, even when it would rather not? If not, write it again.',
     ],
-    cta: 'See the full method →',
+    cta: COURSE_CTA,
   },
   2: {
     subject: 'Why your AI says everything looks fine',
@@ -487,7 +475,7 @@ const DRIP_CONTENT: Record<number, DripDef> = {
       'Without floors, no number can be off track, because there is no line to be under. Everything is fine because nothing is capable of being not fine.',
       'This is a ten-minute fix and it changes every report you get afterwards. Pick your one number, and write down the lowest value you would honestly accept.',
     ],
-    cta: 'See the full method →',
+    cta: COURSE_CTA,
   },
   3: {
     subject: 'The failure nobody warns you about',
@@ -498,7 +486,7 @@ const DRIP_CONTENT: Record<number, DripDef> = {
       'So the schedule is only half of it. The other half is a liveness check: something that notices the absence. The cheapest version is a line in your weekly review that reads "when did the last run actually happen?"',
       'Set up one run this week. Then diary a reminder to confirm it fired. The second part is the part people skip.',
     ],
-    cta: 'See the full method →',
+    cta: COURSE_CTA,
   },
   4: {
     subject: 'Four checks, under a minute',
@@ -509,26 +497,25 @@ const DRIP_CONTENT: Record<number, DripDef> = {
       'The one that usually fails is the second. Left alone, an assistant asked to analyse a business with a hole in the data will produce something reasonable-sounding to fill it. It is not lying, it is completing a pattern, and a plausible number looks exactly like a real one on the page.',
       'The fix is one line in your brief: <strong>if a number you need is missing, say it is missing, do not estimate it.</strong> Three of those four failures are fixed by a sentence.',
     ],
-    cta: 'Build the whole thing →',
+    cta: COURSE_CTA,
   },
   5: {
-    subject: 'The part that is hard to do alone',
-    heading: 'Everyone gets stuck in the same week.',
+    subject: 'Start with one task',
+    heading: 'A board is built from routines you trust.',
     body: [
-      'You have the five steps now. Most people who build a board get the first run working and then lose it somewhere in the second or third week, and it is almost always the same failure: the run stopped and nothing said so.',
-      'That is why the live version exists. It is a four-week cohort, in a small group, and we deliberately leave a two-week gap in the middle where your board runs without you. Then we open the next session with what died. You cannot teach that in an afternoon, because the lesson takes two weeks of real time to happen to you.',
-      'You work on your own business the whole way through, not a worked example. Eight seats, so there is room to stop and ask about your situation specifically.',
-      'If you would rather do it yourself from the written lessons, that is a completely legitimate answer and the course is enough on its own. This is for the people who want it built with them.',
+      'You have the five steps now. The people who get a board running are not the ones with the cleverest prompts. They are the ones who already have one or two small AI routines they trust, because they know how to check the output.',
+      'If that is not you yet, start there. That is what AI Foundations is for: 12 short narrated chapters that take one real task from your week and turn it into a checked, repeatable routine in ChatGPT, Claude, or Gemini.',
+      'No coding, and you work on your own task the whole way through, not a worked example. The checking habits from email four are a core part of it.',
+      `It is ${FOUNDATIONS_PRICE}, one time. If you already run routines like that, skip it. The board is the next step and the guide has what you need.`,
     ],
-    cta: 'See how the Lab runs →',
-    ctaUrl: BUILD_LAB_URL,
+    cta: COURSE_CTA,
   },
   6: {
     subject: 'Learn it, or have it built',
     heading: 'Both are fine. They are the same system.',
     body: [
       'This is the last of these, so here is the honest summary.',
-      'If you have the time and want the skill, build it yourself. The method is the whole point and you keep it. Everything in these emails is in the course, and the course is complete on its own.',
+      `If you have the time and want the skill, build it yourself. The method is the whole point and you keep it. The guide and these emails are the method; ${FOUNDATIONS_NAME} is the starting point if you are newer to AI.`,
       'If what you actually need is the system running by next quarter, that is the other half of what we do. We find the one bottleneck costing you the most time, design the system that removes it, and build it with you. You get a working board wired to your real data and documentation your team can maintain.',
       'Deciding the build is not the best use of your time is not a failed attempt at learning it. It is a reasonable read of what your weeks look like. The call is free either way and there is nothing to prepare.',
     ],
