@@ -787,9 +787,9 @@ Design content.
 _Current repo state, refreshed automatically. This block is replaced, never appended —
 it is not a handoff. Real checkpoints live above, newest first._
 
-- Updated: 2026-12-16 19:43:28 EST
-- Branch: feat/welcome-foundations
-- Last commit: 5293112 Welcome email: point new subscribers at AI Foundations
+- Updated: 2026-12-16 19:56:37 EST
+- Branch: feat/chapter1-lead-magnet
+- Last commit: fefe0e7 LinkedIn batch 1 drafts + handoff
 - Working tree: clean
 
 <!-- END AUTO-STATE -->
