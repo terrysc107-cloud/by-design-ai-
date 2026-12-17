@@ -1,7 +1,7 @@
-## 2026-12-17 — Philly front door LIVE (#39) + industry pages LIVE (#40); phone line BLOCKED on decisions
+## 2026-12-17 — Philly front door LIVE (#39) + industry pages LIVE (#40); voice agent ON HOLD (Terry 12/17: focus on site + promotion)
 - #39 merged: new home, /coaching = Services, About unnamed. #40 merged: /philadelphia/{home-services,auto,salons-barbers,restaurants,property-management,medical-dental} from `lib/industries.ts` (picks services from `lib/services.ts` by name). Linked from home + Services, in sitemap, own share cards. Copy: claim gate 0 violations.
 - FINDING: the live /voice-agent demo is DOWN. POST /api/voice-demo/session returns 502 upstream_unavailable. The voice service (~/call-voice-assistant-demo) was never deployed (docs/operations.md deployment gate); its Twilio toll-free +1 866-569-9983 has no webhook set. The site's "Call the demo" links lead there.
-- Phone line plan needs Terry: which number (toll-free vs local 215/267), agent role (AIxDesign receptionist for its own sales line), hosting + dedicated accounts for the service, and whether to swap "Call the demo" CTAs to "Book a call" until it's live.
+- ON HOLD per Terry. When resumed: Docker/Colima is stopped; Tailscale funnel :10000 now proxies to Astra (8791), so the demo needs path routes /twilio + /v1 → 8790. 866 webhook = :10000/twilio/voice. Local number not bought.
 
 ## 2026-12-17 — Philly front door (PR #39, OPEN, awaiting Terry's review)
 - Home repositioned for Philadelphia small businesses: services in 4 groups (get found, never miss a customer, run lighter, team AI training), how it works (call → needs assessment after sign-on → build → we run it on one monthly bill), unnamed proof, service area, FAQ.
