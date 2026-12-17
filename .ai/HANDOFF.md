@@ -1,4 +1,14 @@
 ---
+## 2026-12-16 — Emails sell AI Foundations (branch feat/emails-foundations) — Claude
+- **Context:** PR #32 merged (5cf1c47) and live-checked: 200s, /medical 308→/coaching, sitemap clean, claude-code noindex, Paper bg and no gold on home/blog/post/privacy/404. GHL checkout is LIVE; the 11/10 $47 sale was Terry's friend, who got access.
+- **Changed:** `lib/emails.ts` only.
+  - COURSE_URL now points at the aixdesign.dev/education/ai-foundations sales page (UTM campaign board-method-drip), not runyouraiboard.com. BUILD_LAB_URL removed.
+  - Drip 1–4 CTA: "Get AI Foundations, $47 →". Drip 5 (was the Build Lab pitch) rewritten as the AI Foundations pitch. Drip 6 no longer claims everything in the emails is in the course.
+  - Build Lab waitlist: the "meantime" link goes to AI Foundations. AI Foundations waitlist: now says enrollment is open.
+- **Checks:** tsc clean; check:claims ALL OK; rendered all 6 drips plus both waitlists, and every link goes to the sales page or Calendly.
+- **Next:** Terry approves the copy, then merge. Not done: the newsletter welcome email still has no course mention.
+
+---
 ## 2026-12-16 — Promo-ready site (PR #32, branch feat/promo-ready) — Claude
 - **Goal:** start selling AI Foundations ($47) and driving traffic to it; no espresso left.
 - **Changed (worktree ~/code/by-design-ai--promo off origin/main):**
@@ -762,9 +772,9 @@ Design content.
 _Current repo state, refreshed automatically. This block is replaced, never appended —
 it is not a handoff. Real checkpoints live above, newest first._
 
-- Updated: 2026-11-07 09:49:36 EST
-- Branch: feat/voice-agent-demo-platform
-- Last commit: f6e7952 AI Foundations sales page: $47 checkout, refund FAQ, affiliate tracking (#29)
-- Working tree: 27 uncommitted file(s)
+- Updated: 2026-12-16 15:21:20 EST
+- Branch: feat/promo-ready
+- Last commit: 8219beb Handoff: promo-ready site
+- Working tree: 1 uncommitted file(s)
 
 <!-- END AUTO-STATE -->
