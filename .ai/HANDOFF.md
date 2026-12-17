@@ -1,4 +1,11 @@
 ---
+## 2026-12-17 — Per-page share images (PR #37, merged + live)
+- Every page has its own link-preview image from one template, `lib/og.tsx`, via route `opengraph-image.tsx` files. Pages that set `openGraph` in metadata were dropping the root image, which is why /education, /about and blog posts showed none.
+- Removed: the old espresso/gold `app/opengraph-image.png` and `twitter-image.png`, `public/guide-og.png`, and `public/brand/newsletter-og-1200x630.png` (said AI BY DESIGN). `scripts/render-guide-pdf.mjs` now only renders the PDF.
+- /guide card says "Chapter 1, free."; page title is "Free Chapter 1 of AI Foundations + 3 tested prompts". `/chapter-1` rewrites to /guide (same page, nicer link).
+- Checks: tsc clean, check:claims ALL OK, build OK. Live: all 10 routes serve their own image/png (200); the old card returns 404.
+- Next: iMessage/LinkedIn cache old previews per URL; a fresh URL (e.g. /chapter-1 or a new ?utm) shows the new card right away. LinkedIn Post Inspector can force a refresh.
+
 ## 2026-12-16 (late) — Free Chapter 1 lead magnet + LinkedIn batch 1 (PR #35, branch feat/chapter1-lead-magnet) — Claude
 - **Merged earlier today:** #33 (email series sells AI Foundations) and #34 (welcome email line).
 - **Finding:** bda_subscribers and bda_leads each have 2 rows. The list is empty, so traffic is the bottleneck.
@@ -787,9 +794,9 @@ Design content.
 _Current repo state, refreshed automatically. This block is replaced, never appended —
 it is not a handoff. Real checkpoints live above, newest first._
 
-- Updated: 2026-12-16 19:56:37 EST
-- Branch: feat/chapter1-lead-magnet
-- Last commit: fefe0e7 LinkedIn batch 1 drafts + handoff
-- Working tree: clean
+- Updated: 2026-12-17 14:06:28 EST
+- Branch: fix/og-images
+- Last commit: 00b9029 Per-page share images in brand; free Chapter 1 card; /chapter-1 link
+- Working tree: 1 uncommitted file(s)
 
 <!-- END AUTO-STATE -->
