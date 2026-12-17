@@ -1,7 +1,10 @@
+import { SERVICE_GROUPS } from '@/lib/services'
+
 const SITE_URL = 'https://aixdesign.dev'
 
 /**
  * Organization + ProfessionalService structured data for AIxDesign.
+ * Service area only, no street address (Terry, 2026-12-17).
  * Rendered once in the root layout. Only includes facts we can stand behind
  * (per BRAND-KIT.md §14 — don't claim what we can't show). `sameAs` is left
  * out until the social profiles are live; add verified handles then.
@@ -14,27 +17,23 @@ export default function OrganizationJsonLd() {
     name: 'AIxDesign',
     alternateName: 'aixdesign',
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/aibydesign-wordmark.svg`,
+    logo: `${SITE_URL}/brand/aixdesign-lockup.png`,
     image: `${SITE_URL}/opengraph-image`,
     description:
-      'AIxDesign is an AI business coaching & consulting agency. We diagnose the bottleneck, design the system, and ship a lean, autonomous custom solution — tool-agnostic, outcome-led.',
-    slogan: 'Stop learning about AI. Start running on it.',
+      'Philadelphia-based AI, web and automation studio for small businesses. We build and run websites, AI phone answering, review management, local SEO, custom apps and business automations on one monthly bill.',
+    slogan: 'Get found. Never miss a call. Run lighter.',
     email: 'hello@aixdesign.dev',
-    areaServed: 'Worldwide',
+    areaServed: [
+      { '@type': 'City', name: 'Philadelphia' },
+      { '@type': 'AdministrativeArea', name: 'Delaware County, PA' },
+      { '@type': 'AdministrativeArea', name: 'Montgomery County, PA' },
+      { '@type': 'AdministrativeArea', name: 'Bucks County, PA' },
+      { '@type': 'AdministrativeArea', name: 'Chester County, PA' },
+      { '@type': 'AdministrativeArea', name: 'South Jersey' },
+    ],
     priceRange: '$$',
-    knowsAbout: [
-      'AI business coaching',
-      'AI consulting',
-      'Business process automation',
-      'Agentic AI workflows',
-      'Custom software builds',
-    ],
-    serviceType: [
-      'AI Coaching',
-      'AI Consulting',
-      'Custom Solution Builds',
-      'Operating Partner Retainer',
-    ],
+    knowsAbout: ['Web design', 'Local SEO', 'AI search visibility', 'Review management', 'AI phone receptionists', 'Business process automation', 'Custom web apps', 'AI training'],
+    serviceType: SERVICE_GROUPS.flatMap(g => g.services.map(s => s.name)),
     founder: { '@type': 'Person', name: 'Terry' },
     contactPoint: {
       '@type': 'ContactPoint',

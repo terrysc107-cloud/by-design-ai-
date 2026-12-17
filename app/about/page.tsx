@@ -28,33 +28,33 @@ const systems = [
     status: 'Live product',
     role: 'Founder / product operator',
     access: 'Public platform',
-    name: 'SPD Cert Prep',
+    name: 'A certification-prep learning app',
     thesis: 'Specialized knowledge, turned into a working learning system.',
-    body: 'A career-focused platform for sterile-processing professionals, with readiness assessment, adaptive practice, AI tutoring, learning games, progress tracking, and career tools.',
-    href: 'https://spdcertprep.com',
-    label: 'Explore the live platform',
+    body: 'A career-focused web app for healthcare professionals, with subscriptions, readiness assessment, adaptive practice, AI tutoring, learning games, and progress tracking.',
+    href: '/coaching#run',
+    label: 'See custom apps and portals',
     className: 'about-system about-system--spd',
   },
   {
-    status: 'Public preview',
+    status: 'Live demo',
     role: 'Founder / system designer',
-    access: 'Public product preview',
-    name: 'AIxDesign Voice',
-    thesis: 'A voice-accessible path from spoken intent to persistent work.',
-    body: 'A preview of an agent designed to accept meaningful work by voice, continue after the conversation ends, and return with a result.',
+    access: 'Public demo line',
+    name: 'AI phone receptionist',
+    thesis: 'Every call answered, every lead captured.',
+    body: 'Answers the phone for a local business, captures the job details, and sends the owner a summary. Call the demo and hear it work.',
     href: '/voice-agent',
-    label: 'Explore the preview',
+    label: 'Call the demo',
     className: 'about-system about-system--voice',
   },
   {
     status: 'Course available',
     role: 'Creator / instructor',
     access: 'Public course',
-    name: 'My AI Board',
-    thesis: 'An operating model people can learn, inspect, and own.',
-    body: 'Practical education in assigning narrow roles, supplying real context, scheduling recurring work, and reviewing the output before action.',
-    href: '/education',
-    label: 'Explore education',
+    name: 'AI Foundations',
+    thesis: 'A beginner course people can take at their own pace.',
+    body: 'Twelve narrated chapters on using AI for real work, with no coding. Also the backbone of our staff training sessions.',
+    href: '/education/ai-foundations',
+    label: 'See the course',
     className: 'about-system about-system--board',
   },
 ]
@@ -100,17 +100,17 @@ export default function AboutPage() {
           </dl>
           <div className="about-hero__actions">
             <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className="about-button about-button--primary">Book a discovery call <span>↗</span></a>
-            <Link href="/guide" className="about-button about-button--secondary">Get the free guide <span>→</span></Link>
+            <Link href="/coaching" className="about-button about-button--secondary">See services <span>→</span></Link>
           </div>
         </div>
         <div className="about-hero__mosaic" aria-label="Selected AIxDesign systems">
-          <a href="https://spdcertprep.com" target="_blank" rel="noreferrer" className="about-mosaic__spd">
-            <img src="/homeproof/spd-cert-prep-dashboard.jpg" alt="SPD Cert Prep learner dashboard" />
-            <span><b>SPD Cert Prep</b> Live learning system</span>
-          </a>
+          <Link href="/coaching" className="about-mosaic__spd about-mosaic__feed">
+            <small>Built and running</small>
+            <ul><li>Learning app with an AI tutor</li><li>School enrollment + payments portal</li><li>Real estate website</li><li>AI phone receptionist</li></ul>
+          </Link>
           <Link href="/voice-agent" className="about-mosaic__voice">
             <video src="/voice-agent/scene-01-mobile.mp4" poster="/voice-agent/scene-01-mobile-poster.png" muted autoPlay loop playsInline preload="metadata" />
-            <span><b>AIxDesign Voice</b> Illustrative product film · Public preview</span>
+            <span><b>AI phone receptionist</b> Live demo</span>
           </Link>
           <div className="about-mosaic__method"><small>THE OPERATING METHOD</small><strong>Diagnose<br />→ Design<br />→ Build<br />→ Run</strong></div>
         </div>
@@ -132,15 +132,15 @@ export default function AboutPage() {
 
       <section className="about-section about-proof">
         <p className="about-index">02 / Selected systems</p>
-        <div className="about-proof__intro"><h2>Systems you can<br /><em>inspect yourself.</em></h2><p>One live product, one public preview, and one available course—each labeled by maturity, role, and access rather than presented as equivalent proof.</p></div>
+        <div className="about-proof__intro"><h2>Systems you can<br /><em>inspect yourself.</em></h2><p>One live product, one public demo, and one available course—each labeled by maturity, role, and access rather than presented as equivalent proof.</p></div>
         <div className="about-systems">
           {systems.map((system, index) => (
             <article className={system.className} key={system.name}>
               <div className="about-system__number">0{index + 1}</div>
               <div className="about-system__copy"><span>{system.status}</span><h3>{system.name}</h3><strong>{system.thesis}</strong><p>{system.body}</p><dl className="about-system__evidence"><div><dt>Role</dt><dd>{system.role}</dd></div><div><dt>Access</dt><dd>{system.access}</dd></div><div><dt>Verified</dt><dd>September 2026</dd></div></dl><a href={system.href} target={system.href.startsWith('http') ? '_blank' : undefined} rel={system.href.startsWith('http') ? 'noreferrer' : undefined}>{system.label} ↗</a></div>
-              {index === 0 && <img src="/homeproof/spd-cert-prep-dashboard.jpg" alt="SPD Cert Prep dashboard showing readiness and study tools" />}
+              {index === 0 && <div className="about-board-visual" aria-label="Learning app: subscriptions, AI tutor, study games and progress tracking"><div className="about-board-visual__agents"><span>LEARN</span><span>PRACTICE</span><span>TRACK</span></div><i aria-hidden="true" /><strong>Learning app<br />with an AI tutor</strong><small>Built, launched and run for the business</small><div className="about-board-visual__flow"><b>SUBSCRIBE</b><b>STUDY</b><b>ASK THE TUTOR</b><b>PROGRESS</b></div></div>}
               {index === 1 && <video src="/voice-agent/scene-01-mobile.mp4" poster="/voice-agent/scene-01-mobile-poster.png" muted loop playsInline preload="metadata" />}
-              {index === 2 && <div className="about-board-visual" aria-label="My AI Board operating loop: defined roles use business context on a schedule to prepare a reviewable decision brief"><div className="about-board-visual__agents"><span>OPERATIONS</span><span>FINANCE</span><span>GROWTH</span></div><i aria-hidden="true" /><strong>Scheduled<br />decision brief</strong><small>Context in · Reviewable work out</small><div className="about-board-visual__flow"><b>ROLE</b><b>CONTEXT</b><b>SCHEDULE</b><b>REVIEW</b></div></div>}
+              {index === 2 && <img src="/foundations/ch01-poster.jpg" alt="AI Foundations, Chapter 1: What AI Actually Is" />}
             </article>
           ))}
         </div>
@@ -156,7 +156,7 @@ export default function AboutPage() {
         <p className="about-index">04 / Diagnose → Design → Build → Run</p>
         <h2>Start with the constraint.<br /><em>End with a system.</em></h2>
         <p>We diagnose the bottleneck, design the operating model, build the leanest useful version, then run and refine it against the work.</p>
-        <div className="about-method__actions"><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className="about-button about-button--primary">Book a discovery call <span>↗</span></a><Link href="/guide">Or start with the free guide →</Link></div>
+        <div className="about-method__actions"><a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className="about-button about-button--primary">Book a discovery call <span>↗</span></a><Link href="/chapter-1">Or start with free Chapter 1 →</Link></div>
       </section>
       <Footer />
     </main>

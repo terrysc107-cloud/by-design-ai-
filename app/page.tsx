@@ -1,34 +1,38 @@
 import type { Metadata } from 'next'
 import HomePreviewExperience from './home-preview/HomePreviewExperience'
+import { FAQ } from '@/lib/services'
 import './home-preview/home-preview.css'
 
+const TITLE = 'AI, Web Design & Automation for Philadelphia Small Businesses | AIxDesign'
+const DESCRIPTION =
+  'Philadelphia-based. We build and run websites, AI phone answering, review management, local SEO and business automations for small businesses, on one monthly bill.'
+
 export const metadata: Metadata = {
-  title: 'AIxDesign — Persistent AI Agents and Business Systems',
-  description:
-    'AIxDesign builds persistent agents and workflows that take on real responsibilities inside your business.',
-  alternates: {
-    canonical: 'https://aixdesign.dev',
-  },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: 'https://aixdesign.dev' },
   openGraph: {
-    title: 'AIxDesign — Persistent AI Agents and Business Systems',
-    description:
-      'Give AI standing work, not one-off prompts. Build persistent agents and workflows around the way your business actually operates.',
+    title: TITLE,
+    description: DESCRIPTION,
     url: 'https://aixdesign.dev',
     siteName: 'AIxDesign',
     type: 'website',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'AIxDesign — Persistent AI Agents and Business Systems',
-    description:
-      'Persistent agents and workflows for businesses ready to run on AI.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  robots: { index: true, follow: true },
+}
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 }
 
 export default function Home() {
-  return <HomePreviewExperience />
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }} />
+      <HomePreviewExperience />
+    </>
+  )
 }

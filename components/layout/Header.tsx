@@ -6,13 +6,12 @@ import { bookDiscoveryCall } from '@/lib/cta'
 import './site-shell.css'
 
 const nav = [
-  ['About', '/about'],
-  ['Agents', '/voice-agent'],
+  ['Services', '/coaching'],
+  ['Demo', '/voice-agent'],
   ['Course', '/education/ai-foundations'],
-  ['Education', '/education'],
-  ['Insights', '/newsletter'],
+  ['About', '/about'],
   ['Blog', '/blog'],
-  ['Free guide', '/guide'],
+  ['Free Chapter 1', '/chapter-1'],
 ] as const
 
 export default function Header() {
