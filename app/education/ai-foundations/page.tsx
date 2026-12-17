@@ -24,13 +24,11 @@ export const metadata: Metadata = {
     url: 'https://aixdesign.dev/education/ai-foundations',
     title: 'AI Foundations | AIxDesign',
     description: DESCRIPTION,
-    images: ['/foundations/poster.webp'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI Foundations | AIxDesign',
     description: DESCRIPTION,
-    images: ['/foundations/poster.webp'],
   },
 }
 
