@@ -7,7 +7,7 @@ import './site-shell.css'
 
 const nav = [
   ['Services', '/coaching'],
-  ['Demo', '/voice-agent'],
+  ['Needs check', '/assessment'],
   ['Course', '/education/ai-foundations'],
   ['About', '/about'],
   ['Blog', '/blog'],

@@ -47,7 +47,7 @@ export default function HomePreviewExperience() {
         <nav aria-label="Main navigation">
           <a className="hp-nav-anchor" href="#services">Services</a>
           <a className="hp-nav-anchor" href="#how">How it works</a>
-          <Link href="/voice-agent">Demo</Link>
+          <Link href="/assessment">Free needs check</Link>
           <Link href="/education/ai-foundations">Course</Link>
           <Link href="/about">About</Link>
           <Link href="/chapter-1">Free Chapter 1</Link>
@@ -55,7 +55,7 @@ export default function HomePreviewExperience() {
           <button type="button" className="hp-menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="hp-mobile-menu" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? '×' : '≡'}</button>
         </nav>
         <nav id="hp-mobile-menu" className={`hp-mobile-menu${menuOpen ? ' is-open' : ''}`} aria-label="Mobile navigation">
-          {[['Services', '#services'], ['How it works', '#how'], ['Call the AI receptionist demo', '/voice-agent'], ['Course: AI Foundations', '/education/ai-foundations'], ['Free Chapter 1', '/chapter-1'], ['About', '/about'], ['Blog', '/blog']].map(([label, href]) => (
+          {[['Services', '#services'], ['How it works', '#how'], ['Free 2-minute needs check', '/assessment'], ['Course: AI Foundations', '/education/ai-foundations'], ['Free Chapter 1', '/chapter-1'], ['About', '/about'], ['Blog', '/blog']].map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</Link>
           ))}
         </nav>
@@ -133,11 +133,11 @@ export default function HomePreviewExperience() {
             <span className="hp-pill">Real systems, real businesses</span>
             <h2>Not slides.<br /><em>Working systems.</em></h2>
             <ul className="hp-proof-list">{PROOF.map(item => <li key={item}>{item}</li>)}</ul>
-            <Link className="hp-product-link" href="/voice-agent">Call the AI receptionist demo <Arrow /></Link>
+            <Link className="hp-product-link" href="/assessment">Take the free 2-minute needs check <Arrow /></Link>
           </div>
-          <Link className="hp-product-visual" href="/voice-agent" aria-label="Try the AIxDesign AI receptionist demo">
+          <Link className="hp-product-visual" href="/assessment" aria-label="Take the free needs check">
             <video src="/voice-agent/scene-01-mobile.mp4" poster="/voice-agent/scene-01-mobile-poster.png" muted autoPlay loop playsInline preload="metadata" />
-            <div className="hp-task"><small>Live demo</small><b>Call it and hear it answer</b><span>Lead summary sent to the owner</span></div>
+            <div className="hp-task"><small>AI receptionist</small><b>Every call answered</b><span>Lead summary sent to the owner</span></div>
           </Link>
         </div>
       </section>

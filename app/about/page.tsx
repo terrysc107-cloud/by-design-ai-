@@ -36,14 +36,14 @@ const systems = [
     className: 'about-system about-system--spd',
   },
   {
-    status: 'Live demo',
+    status: 'Built and running',
     role: 'Founder / system designer',
-    access: 'Public demo line',
+    access: 'Built for local businesses',
     name: 'AI phone receptionist',
     thesis: 'Every call answered, every lead captured.',
-    body: 'Answers the phone for a local business, captures the job details, and sends the owner a summary. Call the demo and hear it work.',
-    href: '/voice-agent',
-    label: 'Call the demo',
+    body: 'Answers the phone for a local business, captures the job details, and sends the owner a summary.',
+    href: '/assessment',
+    label: 'Take the needs check',
     className: 'about-system about-system--voice',
   },
   {
@@ -108,9 +108,9 @@ export default function AboutPage() {
             <small>Built and running</small>
             <ul><li>Learning app with an AI tutor</li><li>School enrollment + payments portal</li><li>Real estate website</li><li>AI phone receptionist</li></ul>
           </Link>
-          <Link href="/voice-agent" className="about-mosaic__voice">
+          <Link href="/assessment" className="about-mosaic__voice">
             <video src="/voice-agent/scene-01-mobile.mp4" poster="/voice-agent/scene-01-mobile-poster.png" muted autoPlay loop playsInline preload="metadata" />
-            <span><b>AI phone receptionist</b> Live demo</span>
+            <span><b>AI phone receptionist</b> Every call answered</span>
           </Link>
           <div className="about-mosaic__method"><small>THE OPERATING METHOD</small><strong>Diagnose<br />→ Design<br />→ Build<br />→ Run</strong></div>
         </div>
@@ -132,7 +132,7 @@ export default function AboutPage() {
 
       <section className="about-section about-proof">
         <p className="about-index">02 / Selected systems</p>
-        <div className="about-proof__intro"><h2>Systems you can<br /><em>inspect yourself.</em></h2><p>One live product, one public demo, and one available course—each labeled by maturity, role, and access rather than presented as equivalent proof.</p></div>
+        <div className="about-proof__intro"><h2>Systems you can<br /><em>inspect yourself.</em></h2><p>One live product, one phone receptionist, and one available course—each labeled by maturity, role, and access rather than presented as equivalent proof.</p></div>
         <div className="about-systems">
           {systems.map((system, index) => (
             <article className={system.className} key={system.name}>

@@ -31,7 +31,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     label: 'Never miss a customer',
     title: 'Every call and message gets an answer.',
     services: [
-      { name: 'AI phone receptionist', body: 'Answers your calls day and night, captures the job details, and sends you a summary. Hear it for yourself on the live demo.', href: '/voice-agent', linkLabel: 'Call the demo' },
+      { name: 'AI phone receptionist', body: 'Answers your calls day and night, captures the job details, and sends you a summary.' },
       { name: 'Missed-call text-back and lead follow-up', body: 'Missed calls, web forms and messages get a reply in minutes, followed by a short sequence so leads do not go cold.' },
       { name: 'Online booking and reminders', body: 'Customers book themselves into your calendar and get reminders, so you spend less time on the phone and see fewer no-shows.' },
     ],
