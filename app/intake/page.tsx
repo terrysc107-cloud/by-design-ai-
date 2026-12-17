@@ -174,7 +174,7 @@ function IntakeForm() {
 export default function IntakePage() {
   return (
     <main className="intake-page">
-      <header className="intake-utility"><Link href="/" aria-label="AI by Design home"><img src="/brand/aixdesign-mark.svg" alt="" /><span>aixdesign</span></Link><div><span>Pre-call intake</span><small>About 8–10 minutes</small></div></header>
+      <header className="intake-utility"><Link href="/" aria-label="AIxDesign home"><img src="/brand/aixdesign-mark.svg" alt="" /><span>aixdesign</span></Link><div><span>Pre-call intake</span><small>About 8–10 minutes</small></div></header>
       <div className="intake-shell">
         <aside className="intake-intro"><p className="intake-kicker">Prepared conversations / better systems</p><h1>Help us see the business before the call.</h1><p>This guided intake maps your context, current systems, recurring work, AI readiness, and desired outcome. Complete answers let us begin with sharper questions.</p><div className="intake-signal" aria-hidden="true"><span>Context</span><i /><span>Constraint</span><i /><span>System</span></div><small>Your information is used to prepare for the conversation. Read our <Link href="/privacy">privacy policy</Link>.</small></aside>
         <div className="intake-panel"><Suspense fallback={<p className="intake-loading" aria-live="polite">Loading your intake…</p>}><IntakeForm /></Suspense></div>

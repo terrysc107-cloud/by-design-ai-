@@ -52,7 +52,7 @@ export default function GuideForm({
   }
 
   const field =
-    'w-full bg-transparent border border-white/15 px-4 py-3.5 text-white text-sm placeholder:text-white/30 focus:border-gold/60 focus:outline-none transition-colors'
+    'w-full bg-transparent border border-white/15 px-4 py-3.5 text-white text-sm placeholder:text-white/30 focus:border-blue/60 focus:outline-none transition-colors'
 
   return (
     <form onSubmit={handleSubmit} className={`flex flex-col gap-3 ${className}`}>

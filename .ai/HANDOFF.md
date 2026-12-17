@@ -1,4 +1,24 @@
 ---
+## 2026-12-16 — Promo-ready site (PR #32, branch feat/promo-ready) — Claude
+- **Goal:** start selling AI Foundations ($47) and driving traffic to it; no espresso left.
+- **Changed (worktree ~/code/by-design-ai--promo off origin/main):**
+  - Theme: brand tokens replace gold/espresso (tailwind, globals); blog/privacy/terms are light; new 404; footer signup is blue; unsubscribe page, manifest and admin emails are off espresso.
+  - Course promotion: AI Foundations card on home, every blog post and 404; "Course" link in nav and footer; /education leads with AI Foundations.
+  - My AI Board hidden: noindex, out of the sitemap, guide funnel CTAs repointed. URL still works.
+  - /medical deleted, with a 308 redirect to /coaching.
+  - Name: "AI by Design" -> "AIxDesign" everywhere.
+  - About 20 unused legacy components deleted.
+- **Checks:** tsc clean, check:claims ALL OK, next build OK, local Playwright on 18 routes at 390px (Paper bg everywhere, /medical->/coaching, claude-code noindex). Vercel preview READY (SSO-protected).
+- **Not touched:** the stale local branch feat/build-lab-series-marketing (28 uncommitted files) in ~/code/by-design-ai-.
+- **Follow-ups:**
+  - (1) The Board Method email drip (lib/emails.ts COURSE_URL) still sells My AI Board on runyouraiboard.com.
+  - (2) The content-engine "medical" lane URL points at /medical, which now redirects to /coaching.
+  - (3) /home-preview duplicates the homepage.
+- **Next:**
+  - Terry reviews the preview and says go, then merge #32.
+  - Terry makes a test purchase on the GHL checkout (4242 card). Claude verifies access, then flips offer 2702ae3f to Live.
+  - Then Phase 2: course polish (see the plan in ~/.claude/plans/review-the-site-i-lively-sprout-*.md).
+
 ## Handoff — 2026-11-09 — Automotive voice demo release candidate
 
 - Integrated the five isolated `/voice-agent` automotive demo commits onto current `origin/main` without reverting The Operator Signal release.

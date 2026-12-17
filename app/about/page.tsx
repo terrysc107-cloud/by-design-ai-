@@ -5,9 +5,9 @@ import Footer from '@/components/layout/Footer'
 import { DISCOVERY_CALL_URL } from '@/lib/cta'
 import './about.css'
 
-const TITLE = 'About Terry Scott — Healthcare Operator and Systems Builder | AI by Design'
+const TITLE = 'About Terry Scott — Healthcare Operator and Systems Builder | AIxDesign'
 const DESCRIPTION =
-  'Meet Terry Scott, founder of AI by Design: a healthcare operations leader who builds practical AI systems around real work, clear controls, evidence, escalation, and human judgment.'
+  'Meet Terry Scott, founder of AIxDesign: a healthcare operations leader who builds practical AI systems around real work, clear controls, evidence, escalation, and human judgment.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'profile',
     url: 'https://aixdesign.dev/about',
-    siteName: 'AI by Design',
+    siteName: 'AIxDesign',
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -71,14 +71,14 @@ export default function AboutPage() {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     url: 'https://aixdesign.dev/about',
-    name: 'About Terry Scott and AI by Design',
+    name: 'About Terry Scott and AIxDesign',
     description: DESCRIPTION,
     mainEntity: {
       '@type': 'Person',
       name: 'Terry Scott',
       jobTitle: 'Founder and systems builder',
       url: 'https://aixdesign.dev/about',
-      worksFor: { '@type': 'Organization', name: 'AI by Design', url: 'https://aixdesign.dev' },
+      worksFor: { '@type': 'Organization', name: 'AIxDesign', url: 'https://aixdesign.dev' },
       knowsAbout: ['Healthcare operations', 'AI agent systems', 'Workflow design', 'Operational education systems'],
     },
   }
@@ -103,7 +103,7 @@ export default function AboutPage() {
             <Link href="/guide" className="about-button about-button--secondary">Get the free guide <span>→</span></Link>
           </div>
         </div>
-        <div className="about-hero__mosaic" aria-label="Selected AI by Design systems">
+        <div className="about-hero__mosaic" aria-label="Selected AIxDesign systems">
           <a href="https://spdcertprep.com" target="_blank" rel="noreferrer" className="about-mosaic__spd">
             <img src="/homeproof/spd-cert-prep-dashboard.jpg" alt="SPD Cert Prep learner dashboard" />
             <span><b>SPD Cert Prep</b> Live learning system</span>
@@ -122,7 +122,7 @@ export default function AboutPage() {
           <h2>Healthcare shaped<br /><em>the standard.</em></h2>
           <div>
             <p>Healthcare operations makes vague thinking expensive. Work crosses people, tools, shifts, and handoffs. A useful system has to respect controls, preserve evidence, surface exceptions, and leave consequential judgment with a person.</p>
-            <p>That operating discipline is the foundation of AI by Design. The goal is not to make AI look impressive. It is to make responsibility clearer and execution more reliable.</p>
+            <p>That operating discipline is the foundation of AIxDesign. The goal is not to make AI look impressive. It is to make responsibility clearer and execution more reliable.</p>
           </div>
         </div>
         <div className="about-rails" aria-label="Operational design sequence">

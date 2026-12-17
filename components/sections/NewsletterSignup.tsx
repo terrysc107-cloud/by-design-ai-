@@ -58,7 +58,7 @@ export default function NewsletterSignup({
 
   const form =
     status === 'done' ? (
-      <p className={`${theme === 'light' ? 'text-[#2878FF]' : 'text-gold'} text-sm font-medium tracking-wide`}>
+      <p className={`${theme === 'light' ? 'text-[#2878FF]' : 'text-[#73D7F3]'} text-sm font-medium tracking-wide`}>
         You&apos;re on the list — check your inbox. ✓
       </p>
     ) : (
@@ -73,12 +73,12 @@ export default function NewsletterSignup({
           onChange={e => setEmail(e.target.value)}
           required
           aria-label="Email address"
-          className={`flex-1 outline-none px-4 py-3 text-sm transition-colors duration-200 ${theme === 'light' ? 'bg-white border border-[#D7E0EB] focus:border-[#2878FF] text-[#09111F] placeholder:text-[#7B8796]' : 'bg-transparent border border-white/15 focus:border-gold/50 text-white placeholder:text-white/30'}`}
+          className={`flex-1 outline-none px-4 py-3 text-sm transition-colors duration-200 ${theme === 'light' ? 'bg-white border border-[#D7E0EB] focus:border-[#2878FF] text-[#09111F] placeholder:text-[#7B8796]' : 'bg-transparent border border-white/15 focus:border-[#2878FF] text-white placeholder:text-white/30'}`}
         />
         <button
           type="submit"
           disabled={status === 'loading'}
-          className={`${theme === 'light' ? 'bg-[#09111F] text-white hover:bg-[#2878FF]' : 'cta-btn'} px-6 py-3 text-xs tracking-widest disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap transition-colors`}
+          className={`${theme === 'light' ? 'bg-[#09111F] text-white hover:bg-[#2878FF]' : 'bg-[#2878FF] text-white hover:bg-white hover:text-[#09111F]'} px-6 py-3 text-xs tracking-widest disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap transition-colors`}
         >
           {status === 'loading' ? 'Subscribing…' : cta}
         </button>
@@ -95,8 +95,8 @@ export default function NewsletterSignup({
   }
 
   return (
-    <div className={`${theme === 'light' ? 'border border-[#D7E0EB] bg-white' : 'border border-gold/20 bg-[#23201b]/40'} p-8 ${className}`}>
-      <p className={`${theme === 'light' ? 'text-[#2878FF]' : 'text-gold'} text-[10px] tracking-[0.35em] uppercase font-medium mb-3`}>{eyebrow}</p>
+    <div className={`${theme === 'light' ? 'border border-[#D7E0EB] bg-white' : 'border border-white/15 bg-white/5'} p-8 ${className}`}>
+      <p className={`${theme === 'light' ? 'text-[#2878FF]' : 'text-[#73D7F3]'} text-[10px] tracking-[0.35em] uppercase font-medium mb-3`}>{eyebrow}</p>
       <h3 className={`${theme === 'light' ? 'text-[#09111F]' : 'text-white'} text-xl md:text-2xl font-semibold tracking-tight leading-tight mb-3`}>
         {heading}
       </h3>

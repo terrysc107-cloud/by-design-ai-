@@ -87,7 +87,7 @@ export interface PublishOptions {
  *
  * Terry runs SPD Cert Prep and Aseptic Technical Solutions out of this same
  * Postiz login, and as of 2026-09-03 those are the only ten connected channels.
- * Publishing AI by Design copy to one of them is not a cosmetic mistake: it puts
+ * Publishing AIxDesign copy to one of them is not a cosmetic mistake: it puts
  * course marketing in front of an audience that came for sterile-processing
  * certification, on a channel that is somebody's actual business.
  */
@@ -106,7 +106,7 @@ const FOREIGN_CHANNEL = /spd\s*cert\s*prep|spdcertprep|aseptic|ats[-_\s]|sterile
  * LinkedIn-family identifiers ('linkedin', 'linkedin-page'), so which channel
  * "the first LinkedIn one" refers to depends on connection order and on a
  * provider string we do not control. The failure mode is silent and public:
- * a week of AI by Design posts appearing on the SPD Cert Prep page.
+ * a week of AIxDesign posts appearing on the SPD Cert Prep page.
  *
  * So the channel id is configuration. If POSTIZ_LINKEDIN_ID is unset, this
  * throws rather than guessing, and the cron reports "not configured" instead of
@@ -116,7 +116,7 @@ async function resolveChannel(client: PostizClient) {
   const pinned = process.env.POSTIZ_LINKEDIN_ID
   if (!pinned) {
     throw new Error(
-      'POSTIZ_LINKEDIN_ID is not set. Connect the AI by Design LinkedIn channel in Postiz and pin its id; this publisher will not guess which channel to post to.'
+      'POSTIZ_LINKEDIN_ID is not set. Connect the AIxDesign LinkedIn channel in Postiz and pin its id; this publisher will not guess which channel to post to.'
     )
   }
 
@@ -134,7 +134,7 @@ async function resolveChannel(client: PostizClient) {
   // still goes wrong, and the name is the one field a human would recognise.
   if (FOREIGN_CHANNEL.test(channel.name ?? '')) {
     throw new Error(
-      `Refusing to publish: Postiz channel "${channel.name}" belongs to another one of Terry's businesses. AI by Design content must never post there.`
+      `Refusing to publish: Postiz channel "${channel.name}" belongs to another one of Terry's businesses. AIxDesign content must never post there.`
     )
   }
   return channel

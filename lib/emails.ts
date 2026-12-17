@@ -2,7 +2,7 @@ import { SITE_URL } from './resend'
 import type { IntakeSubmission } from './ai-review'
 import { DRIP_TOTAL } from './drip'
 
-// Current AI by Design visual system. The blue/silver/ink palette supersedes
+// Current AIxDesign visual system. The blue/silver/ink palette supersedes
 // the legacy gold email direction; keep these values aligned with
 // brand/AIxDesign-Brand-Kit/BRAND-GUIDE.md.
 const BLUE = '#2878FF'
@@ -89,7 +89,7 @@ function masthead(): string {
     <tr>
       <td style="padding:0 0 20px;">
         <span style="display:inline-block;vertical-align:middle;width:9px;height:9px;border-radius:3px;background:${CYAN};margin-right:8px;"></span>
-        <span style="font-family:${SANS};font-size:17px;font-weight:700;color:${INK};letter-spacing:-0.3px;">AI by Design</span>
+        <span style="font-family:${SANS};font-size:17px;font-weight:700;color:${INK};letter-spacing:-0.3px;">AIxDesign</span>
       </td>
       <td align="right" style="padding:0 0 20px;color:${BLUE};${TYPE.eyebrow}">The Operator Signal</td>
     </tr>
@@ -115,7 +115,7 @@ function wrap(inner: string, footer?: string, preheader?: string): string {
             ${inner}
           </td></tr>
         </table>
-        <p style="margin:20px 0 0;color:#7A8796;${TYPE.small}">AI by Design · aixdesign.dev${footer ? `<br/>${footer}` : ''}</p>
+        <p style="margin:20px 0 0;color:#7A8796;${TYPE.small}">AIxDesign · aixdesign.dev${footer ? `<br/>${footer}` : ''}</p>
       </td></tr>
     </table>
   </body>
@@ -186,7 +186,7 @@ export function guideEmail(name: string): Email {
     p(`Over the next few weeks I'll send ${DRIP_TOTAL} short notes, each ending on the most common way that idea fails. No fluff.`) +
     p(`And whenever you want a second set of eyes on your setup, grab a free 15-minute call:`) +
     `<p style="margin:0 0 18px;"><a href="${CALL_URL}" style="color:${BLUE};font-size:14px;text-decoration:underline;">Book a free discovery call →</a></p>` +
-    p('— The AI by Design team')
+    p('— The AIxDesign team')
   return {
     subject: 'Your guide: The Board Method',
     html: wrap(inner),
@@ -201,7 +201,7 @@ Over the next few days I'll send a couple of short, practical notes on putting A
 
 Book a free 15-minute discovery call: ${CALL_URL}
 
-— The AI by Design team`,
+— The AIxDesign team`,
   }
 }
 
@@ -216,7 +216,7 @@ export function newsletterWelcomeEmail(name: string | undefined, unsubscribeUrl:
     primaryButton(`${SITE_URL}/guide`, 'Read the Guide →') +
     p('And whenever you want a second set of eyes on your setup, book a free 15-minute call:') +
     `<p style="margin:0 0 18px;"><a href="${CALL_URL}" style="color:${BLUE};font-size:14px;text-decoration:underline;">Book a free discovery call →</a></p>` +
-    p('— The AI by Design team')
+    p('— The AIxDesign team')
   const text = `${greeting}
 
 Thanks for subscribing. About once a week I'll send one short, practical note on putting AI and automation to work in a business like yours — real moves, no hype.
@@ -224,11 +224,11 @@ Thanks for subscribing. About once a week I'll send one short, practical note on
 Read the free guide: ${SITE_URL}/guide
 Book a free 15-minute call: ${CALL_URL}
 
-— The AI by Design team
+— The AIxDesign team
 
 Unsubscribe: ${unsubscribeUrl}`
   return {
-    subject: 'You’re on the list — AI by Design',
+    subject: 'You’re on the list — AIxDesign',
     html: wrap(inner, unsubFooter(unsubscribeUrl)),
     text,
   }
@@ -264,9 +264,9 @@ export function buildLabWaitlistEmail(name: string | undefined, unsubscribeUrl: 
     ) +
     primaryButton('https://runyouraiboard.com', 'See My AI Board →') +
     p(
-      'You’ll also get the weekly AI by Design note — one short, practical read on putting AI to work in a business. Unsubscribe any time; it won’t affect your spot on the list.'
+      'You’ll also get the weekly AIxDesign note — one short, practical read on putting AI to work in a business. Unsubscribe any time; it won’t affect your spot on the list.'
     ) +
-    p('— The AI by Design team')
+    p('— The AIxDesign team')
   const text = `${greeting}
 
 You're on the Build Lab list.
@@ -277,13 +277,13 @@ There's no date yet. When there is one, you'll hear before it goes anywhere else
 
 In the meantime, the self-paced course covers the same workflow and is complete on its own: https://runyouraiboard.com
 
-You'll also get the weekly AI by Design note. Unsubscribe any time; it won't affect your spot on the list.
+You'll also get the weekly AIxDesign note. Unsubscribe any time; it won't affect your spot on the list.
 
-— The AI by Design team
+— The AIxDesign team
 
 Unsubscribe: ${unsubscribeUrl}`
   return {
-    subject: 'You’re on the Build Lab list — AI by Design',
+    subject: 'You’re on the Build Lab list — AIxDesign',
     html: wrap(inner, unsubFooter(unsubscribeUrl), 'No date yet — you’ll hear first when there is one.'),
     text,
   }
@@ -302,9 +302,9 @@ export function aiFoundationsWaitlistEmail(name: string | undefined, unsubscribe
     ) +
     primaryButton('https://aixdesign.dev/education/ai-foundations', 'See what’s inside →') +
     p(
-      'You’ll also get the weekly AI by Design note, one short, practical read on putting AI to work. Unsubscribe any time.'
+      'You’ll also get the weekly AIxDesign note, one short, practical read on putting AI to work. Unsubscribe any time.'
     ) +
-    p('The AI by Design team')
+    p('The AIxDesign team')
   const text = `${greeting}
 
 You're on the AI Foundations list.
@@ -315,9 +315,9 @@ Enrollment isn't open yet. When it is, you'll get one email with the link. Nothi
 
 See what's inside: https://aixdesign.dev/education/ai-foundations
 
-You'll also get the weekly AI by Design note. Unsubscribe any time.
+You'll also get the weekly AIxDesign note. Unsubscribe any time.
 
-The AI by Design team
+The AIxDesign team
 
 Unsubscribe: ${unsubscribeUrl}`
   return {
@@ -378,7 +378,7 @@ export function newsletterIssueEmail(
     sections +
     featured +
     cta +
-    p('See you next week,<br/>— Terry, AI by Design')
+    p('See you next week,<br/>— Terry, AIxDesign')
 
   const textSections = issue.body.map(s => `${s.heading}\n${s.body}`).join('\n\n')
   const text = `${greeting}
@@ -390,7 +390,7 @@ ${issue.featured_post_url ? `\nNew on the blog: ${issue.featured_post_title} —
 ${issue.cta_url ? `\n${issue.cta_label || 'Read more'}: ${issue.cta_url}` : ''}
 
 See you next week,
-— Terry, AI by Design
+— Terry, AIxDesign
 
 Unsubscribe: ${unsubscribeUrl}`
 
@@ -425,7 +425,7 @@ ${approveUrl}
 
 Nothing goes out until you confirm approval on that page.
 
-— AI by Design newsletter engine`
+— AIxDesign newsletter engine`
   return { subject, html: wrap(inner), text }
 }
 
@@ -549,14 +549,14 @@ export function dripEmail(stage: number, name: string, unsubscribeUrl: string): 
     (fig ? figure(`${SITE_URL}${fig.src}`, fig.alt) : '') +
     def.body.slice(1).map(p).join('') +
     primaryButton(def.ctaUrl ?? COURSE_URL, def.cta) +
-    p('— The AI by Design team')
+    p('— The AIxDesign team')
   const text = `Hey ${first(name)},
 
 ${def.body.map(b => b.replace(/<[^>]+>/g, '')).join('\n\n')}
 
 ${def.cta} ${def.ctaUrl ?? COURSE_URL}
 
-— The AI by Design team
+— The AIxDesign team
 
 Unsubscribe: ${unsubscribeUrl}`
   return { subject: def.subject, html: wrap(inner, unsubFooter(unsubscribeUrl)), text }
@@ -565,13 +565,13 @@ Unsubscribe: ${unsubscribeUrl}`
 // ── Internal: new lead notification ─────────────────────────────────────────
 export function leadNotifyEmail(name: string, email: string): Email {
   const subject = `New lead: ${name} <${email}>`
-  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1E1B17;">
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:${INK};">
     <p style="margin:0 0 8px;"><strong>New guide download / lead</strong></p>
     <p style="margin:0;">Name: ${name}</p>
     <p style="margin:0;">Email: <a href="mailto:${email}">${email}</a></p>
-    <p style="margin:16px 0 0;color:#666;">Captured from the AI by Design lead magnet form. They’ve entered the nurture sequence.</p>
+    <p style="margin:16px 0 0;color:#666;">Captured from the AIxDesign lead magnet form. They’ve entered the nurture sequence.</p>
   </div>`
-  const text = `New lead\nName: ${name}\nEmail: ${email}\n\nCaptured from the AI by Design lead magnet form.`
+  const text = `New lead\nName: ${name}\nEmail: ${email}\n\nCaptured from the AIxDesign lead magnet form.`
   return { subject, html, text }
 }
 
@@ -592,7 +592,7 @@ ${cmd}
 
 Approved posts schedule to LinkedIn automatically.
 
-— AI by Design content engine`
+— AIxDesign content engine`
   return { subject, html: wrap(inner), text }
 }
 
@@ -606,7 +606,7 @@ export function bookingNotifyEmail(opts: {
   const { name, email, eventType, scheduledAt } = opts
   const when = scheduledAt ? new Date(scheduledAt).toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' }) : 'See Calendly'
   const subject = `📅 New booking: ${name || 'Someone'}${eventType ? ` — ${eventType}` : ''}`
-  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1E1B17;">
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:${INK};">
     <p style="margin:0 0 8px;"><strong>You’ve got a booking request 🎉</strong></p>
     <p style="margin:0;">Name: ${name || '—'}</p>
     <p style="margin:0;">Email: ${email ? `<a href="mailto:${email}">${email}</a>` : '—'}</p>
@@ -627,7 +627,7 @@ export function intakeInviteEmail(name: string, intakeUrl: string): Email {
     p('It takes about 2 minutes. The more you share, the more specific I can be.') +
     primaryButton(intakeUrl, 'Complete the Intake →') +
     p('You can fill it out now or any time before our call — but the sooner I have it, the more prepared I’ll be.') +
-    p('— Terry, AI by Design')
+    p('— Terry, AIxDesign')
   const text = `Hey ${first(name)},
 
 You're booked — thank you. To make our call count, please complete this short intake so I can review your setup and arrive with a plan already half-built.
@@ -636,7 +636,7 @@ It takes about 2 minutes: ${intakeUrl}
 
 Fill it out any time before our call — the sooner, the better.
 
-— Terry, AI by Design`
+— Terry, AIxDesign`
   return {
     subject: 'Before our call — a quick 2-minute intake',
     html: wrap(inner),
@@ -680,14 +680,14 @@ export function intakeReminderEmail(name: string, intakeUrl: string, stage: numb
     p(`Hey ${first(name)},`) +
     def.body.map(p).join('') +
     primaryButton(intakeUrl, 'Complete the Intake →') +
-    p('— Terry, AI by Design')
+    p('— Terry, AIxDesign')
   const text = `Hey ${first(name)},
 
 ${def.body.join('\n\n')}
 
 ${intakeUrl}
 
-— Terry, AI by Design`
+— Terry, AIxDesign`
   return { subject: def.subject, html: wrap(inner), text }
 }
 
@@ -722,18 +722,18 @@ export function intakeReviewEmail(
   const rowHtml = filledRows
     .map(
       ([label, v]) =>
-        `<tr><td style="padding:4px 12px 4px 0;color:#888;vertical-align:top;white-space:nowrap;">${label}</td><td style="padding:4px 0;color:#1E1B17;">${escapeHtml(v as string)}</td></tr>`
+        `<tr><td style="padding:4px 12px 4px 0;color:#888;vertical-align:top;white-space:nowrap;">${label}</td><td style="padding:4px 0;color:${INK};">${escapeHtml(v as string)}</td></tr>`
     )
     .join('')
 
   const aiBlock =
     aiStatus === 'completed' && aiRecommendations
-      ? `<div style="margin:20px 0 0;padding:16px;background:#1E1B17;color:#EDE8DF;border-radius:4px;"><p style="margin:0 0 8px;color:#C9A84C;font-size:12px;letter-spacing:2px;text-transform:uppercase;">AI Preliminary Plan</p><pre style="margin:0;white-space:pre-wrap;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#EDE8DF;">${escapeHtml(aiRecommendations)}</pre></div>`
+      ? `<div style="margin:20px 0 0;padding:16px;background:${INK};color:#FFFFFF;border-radius:4px;"><p style="margin:0 0 8px;color:${CYAN};font-size:12px;letter-spacing:2px;text-transform:uppercase;">AI Preliminary Plan</p><pre style="margin:0;white-space:pre-wrap;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;">${escapeHtml(aiRecommendations)}</pre></div>`
       : `<p style="margin:20px 0 0;color:#a15c00;">AI review ${aiStatus === 'failed' ? 'failed — check logs' : 'unavailable (no API key set)'}. Submission stored above.</p>`
 
   const name = submission.name || 'Someone'
   const email = submission.email || ''
-  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1E1B17;">
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:${INK};">
     <p style="margin:0 0 12px;"><strong>New discovery intake — ${escapeHtml(name)}</strong>${email ? ` &lt;<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>&gt;` : ''}</p>
     <table style="border-collapse:collapse;font-size:14px;">${rowHtml}</table>
     ${aiBlock}

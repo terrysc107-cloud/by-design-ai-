@@ -15,10 +15,10 @@
 .education-page > .section > div { max-width: 1100px; }
 .education-page .text-white { color: var(--ed-ink) !important; }
 .education-page [class*="text-white/"] { color: var(--ed-slate) !important; }
-.education-page .text-gold, .education-page [class*="text-gold/"] { color: var(--ed-blue) !important; }
-.education-page .bg-background, .education-page [class*="bg-[#23201b]"] { background: var(--ed-white) !important; }
+.education-page .text-blue, .education-page [class*="text-blue/"] { color: var(--ed-blue) !important; }
+.education-page .bg-paper, .education-page [class*="bg-white"] { background: var(--ed-white) !important; }
 .education-page [class*="bg-white/5"] { background: var(--ed-silver) !important; }
-.education-page [class*="border-white/10"], .education-page [class*="border-gold/"] { border-color: var(--ed-silver) !important; }
+.education-page [class*="border-white/10"], .education-page [class*="border-blue/"] { border-color: var(--ed-silver) !important; }
 .education-page .section:first-of-type {
   position: relative;
   padding-top: 168px;

@@ -1,5 +1,5 @@
 /**
- * Education product config — the single source of truth for the AI by Design
+ * Education product config — the single source of truth for the AIxDesign
  * education surface (`/education`, `/education/claude-code`).
  *
  * The self-paced course lives on a separate platform (runyouraiboard.com).
@@ -31,7 +31,7 @@ export const LIVE_LAB_PRICE: string | null = null
  * third-party tool; we are not affiliated with its maker and must not imply it.
  */
 export const AFFILIATION_DISCLAIMER =
-  'Independent educational product by AI by Design. Not affiliated with or endorsed by Anthropic.'
+  'Independent educational product by AIxDesign. Not affiliated with or endorsed by Anthropic.'
 
 /**
  * AI Foundations: the beginner course, sold and delivered through the AI x
@@ -49,7 +49,7 @@ export const FOUNDATIONS_ON_SALE = Boolean(FOUNDATIONS_PRICE && FOUNDATIONS_CHEC
 
 /** The course shows ChatGPT, Claude and Gemini, so the disclaimer names all three makers. */
 export const FOUNDATIONS_DISCLAIMER =
-  'Independent educational product by AI by Design. Not affiliated with or endorsed by OpenAI, Anthropic, or Google.'
+  'Independent educational product by AIxDesign. Not affiliated with or endorsed by OpenAI, Anthropic, or Google.'
 
 /** UTM-tagged GHL checkout link, or null while the course is not on sale. */
 export function foundationsCheckoutUrl(content: string): string | null {

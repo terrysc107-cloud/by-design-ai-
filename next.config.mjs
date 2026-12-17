@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ['geist'],
+  async redirects() {
+    // /medical (done-for-you lane page) retired 2026-12-16; the offer lives on /coaching.
+    return [{ source: '/medical', destination: '/coaching', permanent: true }]
+  },
   images: {
     remotePatterns: [
       {

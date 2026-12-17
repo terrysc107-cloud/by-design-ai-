@@ -7,7 +7,7 @@ import { ASSETS } from './cta'
 import { collectWeeklyIntel, formatWeeklyIntelForPrompt, type WeeklyIntel } from './weekly-intel'
 
 /**
- * Newsletter engine — generates a weekly email issue in the AI by Design voice
+ * Newsletter engine — generates a weekly email issue in the AIxDesign voice
  * (docs/BRAND-KIT.md), stores it in bda_newsletter_issues, and sends it to all
  * active bda_subscribers in resumable, idempotent batches.
  *
@@ -87,7 +87,7 @@ function latestPost(): LatestPost | null {
 function buildSystemPrompt(): string {
   // Same voice + hard rules as lib/content-engine.ts buildSystemPrompt, adapted
   // from a LinkedIn post to a weekly email newsletter issue.
-  return `You are the newsletter engine for AI by Design (aixdesign.dev), an AI business coaching & consulting agency. You write a short WEEKLY EMAIL newsletter that teaches ONE practical AI/automation move someone can actually use in their business.
+  return `You are the newsletter engine for AIxDesign (aixdesign.dev), an AI business coaching & consulting agency. You write a short WEEKLY EMAIL newsletter that teaches ONE practical AI/automation move someone can actually use in their business.
 
 THE READER: a busy solo operator or small-business owner — often in or around the medical/healthcare world, but the lesson should be useful to any operator. They run a lot by hand (follow-ups, scheduling, admin, lead lists). They're skeptical of hype, allergic to jargon, and time-poor. They don't think "I need AI" — they think "I'm drowning in busywork."
 
@@ -123,7 +123,7 @@ function buildUserPrompt(feature: LatestPost | null, intel: WeeklyIntel): string
   const featureBlock = feature
     ? `\nThis week, the issue should naturally lead toward this new blog post (the system will add the "read the full post" button after your content, so reference the idea but DO NOT paste a link): "${feature.title}" — ${feature.description}\nMake the intro + sections set up the topic of that post so the reader wants to read it.\n`
     : `\nThere is no featured post this week — make the issue a standalone practical lesson. The system will add a button inviting them to grab the free guide.\n`
-  return `Write this week's AI by Design newsletter issue.${featureBlock}
+  return `Write this week's AIxDesign newsletter issue.${featureBlock}
 
 ${formatWeeklyIntelForPrompt(intel)}
 

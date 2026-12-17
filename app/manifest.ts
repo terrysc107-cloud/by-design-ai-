@@ -2,14 +2,14 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'AI by Design',
+    name: 'AIxDesign',
     short_name: 'aixdesign',
     description:
-      'AI business coaching & consulting. We diagnose the bottleneck, design the system, and ship the lean, autonomous solution.',
+      'Persistent AI agents and business systems, plus practical AI courses for operators.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#1E1B17',
-    theme_color: '#1E1B17',
+    background_color: '#F7F9FC',
+    theme_color: '#09111F',
     icons: [
       { src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
       { src: '/apple-icon.png', sizes: '180x180', type: 'image/png' },

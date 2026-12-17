@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { COURSE_NAME, COURSE_PRICE, LIVE_LAB_DATE, LIVE_LAB_PRICE, courseUrl, labWaitlistUrl } from '@/lib/education'
+import { FOUNDATIONS_NAME, FOUNDATIONS_PRICE, LIVE_LAB_DATE, LIVE_LAB_PRICE, labWaitlistUrl } from '@/lib/education'
 import { DISCOVERY_CALL_URL } from '@/lib/cta'
 import '../guide.css'
 
 export const metadata: Metadata = {
-  title: 'Your guide is on its way | AI by Design',
+  title: 'Your guide is on its way | AIxDesign',
   description: 'The Board Method is in your inbox. Here is what comes after it.',
   // Nobody should reach this from search: it is a post-conversion page and it
   // reads as nonsense without the conversion.
@@ -53,7 +53,7 @@ export default function GuideThanksPage() {
           <div className="flex flex-wrap gap-4">
             <a
               href="/guide.pdf"
-              className="inline-block bg-amber-500 text-black px-8 py-4 text-xs tracking-widest uppercase font-semibold hover:bg-amber-400 transition-colors"
+              className="inline-block rounded-xl bg-[#2878FF] text-white px-8 py-4 text-xs tracking-widest uppercase font-semibold hover:bg-white hover:text-[#09111F] transition-colors"
             >
               Download the PDF
             </a>
@@ -81,21 +81,19 @@ export default function GuideThanksPage() {
           <div className="mt-10 flex flex-col divide-y divide-zinc-200 border-t border-b border-zinc-200">
             <div className="py-7 flex flex-col gap-2">
               <div className="flex flex-wrap items-baseline gap-x-3">
-                <h3 className="text-lg font-semibold text-zinc-900">{COURSE_NAME}</h3>
-                <span className="text-amber-700 text-sm font-medium">{COURSE_PRICE} one-time</span>
+                <h3 className="text-lg font-semibold text-zinc-900">{FOUNDATIONS_NAME}</h3>
+                <span className="text-amber-700 text-sm font-medium">{FOUNDATIONS_PRICE} one-time</span>
               </div>
               <p className="text-zinc-600 text-sm leading-relaxed">
-                The self-paced course. Empty folder to a board that runs on a schedule, with the
-                four files as downloads. You do not write any code.
+                The self-paced beginner course. 12 short chapters with real projects: turn one task
+                from your week into a checked, repeatable AI routine. No coding.
               </p>
-              <a
-                href={courseUrl('guide-thanks-course')}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/education/ai-foundations"
                 className="text-amber-700 text-sm font-medium underline underline-offset-4 hover:text-amber-800 w-fit mt-1"
               >
                 See the course →
-              </a>
+              </Link>
             </div>
 
             <div className="py-7 flex flex-col gap-2">
@@ -106,8 +104,7 @@ export default function GuideThanksPage() {
                 )}
               </div>
               <p className="text-zinc-600 text-sm leading-relaxed">
-                A live cohort in a small group, building your board on your own numbers with the
-                course and the Kit included.
+                A live cohort in a small group, building your board on your own numbers.
                 {LIVE_LAB_DATE ? ` Runs ${LIVE_LAB_DATE}.` : ''}
               </p>
               <a

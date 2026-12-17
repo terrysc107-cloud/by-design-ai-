@@ -100,13 +100,13 @@ function confirmationResponse(subject: string, token: string): NextResponse {
 }
 
 function messageResponse(message: string, ok: boolean): NextResponse {
-  const content = `<p style="margin:0 0 12px;color:${ok ? '#2878FF' : '#B42318'};font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;">AI by Design</p>
+  const content = `<p style="margin:0 0 12px;color:${ok ? '#2878FF' : '#B42318'};font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;">AIxDesign</p>
     <p style="margin:0;color:#526071;font-size:16px;line-height:1.6;">${escapeHtml(message)}</p>`
   return pageResponse(content, ok ? 200 : 400)
 }
 
 function pageResponse(content: string, status: number): NextResponse {
-  const html = `<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Newsletter approval — AI by Design</title></head>
+  const html = `<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Newsletter approval — AIxDesign</title></head>
 <body style="margin:0;background:#F7F9FC;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
   <main style="box-sizing:border-box;max-width:520px;width:100%;padding:40px 32px;border:1px solid #E3EAF3;border-radius:18px;background:#fff;box-shadow:0 24px 70px rgba(9,17,31,.10);">${content}</main>
 </body></html>`

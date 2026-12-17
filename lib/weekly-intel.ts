@@ -69,7 +69,7 @@ async function fetchFeed(source: string, url: string): Promise<IntelItem[]> {
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'AI by Design newsletter intelligence collector' },
+      headers: { 'User-Agent': 'AIxDesign newsletter intelligence collector' },
       next: { revalidate: 3600 },
     })
     if (!res.ok) return []

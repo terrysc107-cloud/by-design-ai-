@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { bookDiscoveryCall } from '@/lib/cta'
+import FoundationsPromo from '@/components/sections/FoundationsPromo'
 
 const Arrow = () => <span aria-hidden="true">↗</span>
 
@@ -44,6 +45,7 @@ export default function HomePreviewExperience() {
         <nav aria-label="Main navigation">
           <a className="hp-nav-anchor" href="#work">What we build</a>
           <a className="hp-nav-anchor" href="#proof">Proof</a>
+          <Link href="/education/ai-foundations">Course</Link>
           <Link href="/about">About</Link>
           <Link href="/education">Education</Link>
           <Link href="/guide">Free guide</Link>
@@ -52,7 +54,7 @@ export default function HomePreviewExperience() {
           <button type="button" className="hp-menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="hp-mobile-menu" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? '×' : '≡'}</button>
         </nav>
         <nav id="hp-mobile-menu" className={`hp-mobile-menu${menuOpen ? ' is-open' : ''}`} aria-label="Mobile navigation">
-          {[['What we build', '#work'], ['About', '/about'], ['Education', '/education'], ['Free guide', '/guide'], ['Insights', '/newsletter'], ['Blog', '/blog']].map(([label, href]) => (
+          {[['What we build', '#work'], ['Course: AI Foundations', '/education/ai-foundations'], ['About', '/about'], ['Education', '/education'], ['Free guide', '/guide'], ['Insights', '/newsletter'], ['Blog', '/blog']].map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</Link>
           ))}
         </nav>
@@ -81,6 +83,12 @@ export default function HomePreviewExperience() {
 
       <section className="hp-proofbar">
         <span>Persistent context</span><i /><span>Clear permissions</span><i /><span>Standing work</span><i /><span>Measurable outcomes</span>
+      </section>
+
+      <section className="bg-paper px-[22px] md:px-[6vw] py-14 md:py-20" aria-label="AI Foundations course">
+        <div className="max-w-5xl mx-auto">
+          <FoundationsPromo placement="home" />
+        </div>
       </section>
 
       <section id="work" className="hp-section hp-reframe">

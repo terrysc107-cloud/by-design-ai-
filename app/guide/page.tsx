@@ -1,20 +1,21 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import Header from '@/components/layout/Header'
 import GuideForm from '@/components/sections/GuideForm'
 import { DISCOVERY_CALL_URL } from '@/lib/cta'
-import { AFFILIATION_DISCLAIMER, COURSE_NAME, COURSE_PRICE, courseUrl } from '@/lib/education'
+import { AFFILIATION_DISCLAIMER, FOUNDATIONS_NAME, FOUNDATIONS_PRICE } from '@/lib/education'
 import './guide.css'
 
 export const metadata: Metadata = {
-  title: 'The Board Method — a free guide | AI by Design',
+  title: 'The Board Method — a free guide | AIxDesign',
   description:
     'Five steps that take AI from something you operate to a board that runs on a schedule and hands you a meeting you can act on. Seven pages, free.',
   alternates: { canonical: '/guide' },
   openGraph: {
     type: 'website',
     url: 'https://aixdesign.dev/guide',
-    siteName: 'AI by Design',
+    siteName: 'AIxDesign',
     title: 'The Board Method',
     description:
       'Five steps that take AI from something you operate to a board that runs on a schedule and hands you a meeting you can act on.',
@@ -65,7 +66,7 @@ export default function GuideLandingPage() {
           </div>
 
           <div className="order-1 md:order-2 flex flex-col gap-4">
-            <p className="text-gold text-[10px] tracking-[0.35em] uppercase font-medium">
+            <p className="text-blue text-[10px] tracking-[0.35em] uppercase font-medium">
               Free guide
             </p>
             <h1 className="text-3xl md:text-[2.75rem] font-semibold tracking-tight leading-[1.08]">
@@ -86,7 +87,7 @@ export default function GuideLandingPage() {
                 'How autonomy gets earned in steps, and stays revocable',
               ].map(item => (
                 <li key={item} className="flex gap-3 text-white/60 text-sm leading-relaxed">
-                  <span className="text-gold/60 shrink-0" aria-hidden="true">
+                  <span className="text-blue/60 shrink-0" aria-hidden="true">
                     →
                   </span>
                   {item}
@@ -108,24 +109,22 @@ export default function GuideLandingPage() {
             After the guide
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/5">
-            <div className="bg-background pr-6 sm:pr-8 py-1 flex flex-col gap-2">
+            <div className="bg-paper pr-6 sm:pr-8 py-1 flex flex-col gap-2">
               <h2 className="text-white text-base font-semibold">
-                {COURSE_NAME}{' '}
-                <span className="text-gold font-normal text-sm">{COURSE_PRICE}</span>
+                {FOUNDATIONS_NAME}{' '}
+                <span className="text-blue font-normal text-sm">{FOUNDATIONS_PRICE}</span>
               </h2>
               <p className="text-white/50 text-sm leading-relaxed">
-                The self-paced course. Empty folder to a board that runs on a schedule.{' '}
-                <a
-                  href={courseUrl('guide-landing-course')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gold/80 underline underline-offset-4 hover:text-gold"
+                The self-paced beginner course. Turn one real task into a checked, repeatable AI routine.{' '}
+                <Link
+                  href="/education/ai-foundations"
+                  className="text-blue/80 underline underline-offset-4 hover:text-blue"
                 >
                   See it
-                </a>
+                </Link>
               </p>
             </div>
-            <div className="bg-background sm:pl-8 py-1 flex flex-col gap-2">
+            <div className="bg-paper sm:pl-8 py-1 flex flex-col gap-2">
               <h2 className="text-white text-base font-semibold">Have it built with you</h2>
               <p className="text-white/50 text-sm leading-relaxed">
                 We find the bottleneck, design the system, build it with you.{' '}
@@ -133,7 +132,7 @@ export default function GuideLandingPage() {
                   href={DISCOVERY_CALL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gold/80 underline underline-offset-4 hover:text-gold"
+                  className="text-blue/80 underline underline-offset-4 hover:text-blue"
                 >
                   Book a call
                 </a>
@@ -143,7 +142,7 @@ export default function GuideLandingPage() {
         </section>
 
         <footer className="border-t border-white/10 py-8 flex flex-col gap-2">
-          <p className="text-white/30 text-xs">AI by Design · aixdesign.dev</p>
+          <p className="text-white/30 text-xs">AIxDesign · aixdesign.dev</p>
           <p className="text-white/25 text-xs leading-relaxed max-w-xl">
             {AFFILIATION_DISCLAIMER}
           </p>

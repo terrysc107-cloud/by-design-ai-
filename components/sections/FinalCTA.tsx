@@ -17,7 +17,7 @@ export default function FinalCTA() {
             width: '500px',
             height: '300px',
             background:
-              'radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%)',
+              'radial-gradient(ellipse at center, rgba(40,120,255,0.06) 0%, transparent 70%)',
             filter: 'blur(40px)',
           }}
           aria-hidden="true"
