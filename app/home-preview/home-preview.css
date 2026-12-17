@@ -27,3 +27,37 @@
   .hp-nav .hp-mobile-menu>a{display:block;padding:14px 12px;border-radius:12px;color:var(--ink);font-size:15px;font-weight:600}
   .hp-mobile-menu a:hover{background:var(--paper);color:var(--blue)}
 }
+
+/* Philly front door (2026-12-17): hero feed card, service groups, proof list, FAQ. */
+.hp-feed{padding:22px 20px;background:var(--ink)!important;color:var(--white)}
+.hp-feed>small{display:block;margin-bottom:12px;color:var(--cyan);font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.hp-feed ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.hp-feed li{display:grid;gap:2px;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.05)}
+.hp-feed li b{font-size:12px}.hp-feed li b:before{content:'✓';margin-right:8px;color:var(--cyan)}
+.hp-feed li span{color:#aab6c6;font-size:11px}
+.hp-groups{margin-top:80px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.hp-group{padding:clamp(26px,3vw,42px);border:1px solid rgba(255,255,255,.14);border-radius:28px;background:rgba(255,255,255,.035)}
+.hp-group>small{color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hp-group h3{margin:14px 0 26px;font-size:clamp(26px,2.6vw,38px);line-height:1.05;letter-spacing:-.045em}
+.hp-group ul{margin:0;padding:0;list-style:none}
+.hp-group li{padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.hp-group li b{font-size:17px}
+.hp-group li p{margin:6px 0 0;color:#aab6c6;font-size:14px;line-height:1.6}
+.hp-group li a{display:inline-flex;gap:8px;margin-top:10px;color:var(--cyan);font-size:13px;font-weight:700}
+.hp-groups-close{margin:50px 0 0;color:#c4ccd7;font-size:clamp(17px,1.6vw,22px);line-height:1.5}
+.hp-groups-close button{margin-left:8px;border:0;background:none;color:var(--cyan);font:inherit;font-weight:700;cursor:pointer}
+.hp-proof-list{margin:26px 0 0;padding:0;list-style:none}
+.hp-proof-list li{padding:13px 0;border-bottom:1px solid var(--silver);color:var(--slate);font-size:15px;line-height:1.5}
+.hp-proof-list li:before{content:'✓';margin-right:12px;color:var(--blue);font-weight:700}
+.hp-faq{background:var(--white)}
+.hp-faq-list{max-width:900px;margin-top:60px;border-top:1px solid var(--silver)}
+.hp-faq-list details{border-bottom:1px solid var(--silver)}
+.hp-faq-list summary{padding:24px 0;font-size:clamp(18px,1.7vw,23px);font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.hp-faq-list summary::-webkit-details-marker{display:none}
+.hp-faq-list summary:after{content:'+';color:var(--blue)}
+.hp-faq-list details[open] summary:after{content:'–'}
+.hp-faq-list details p{margin:0 0 24px;max-width:720px;color:var(--slate);font-size:16px;line-height:1.65}
+@media(max-width:900px){.hp-groups{grid-template-columns:1fr}}
+@media(max-width:600px){.hp h1{font-size:44px}.hp-groups{margin-top:50px}}
+.hp-hero h1{font-size:clamp(56px,6.4vw,96px)}
+.hp-hero-proof__result{display:none}

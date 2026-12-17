@@ -6,8 +6,8 @@ export const alt = "AIxDesign: AI systems and courses"
 
 export default function Image() {
   return ogCard({
-    eyebrow: "AI systems \u00b7 AI courses",
-    title: "Stop learning about AI. Start running on it.",
-    sub: "Beginner course, free Chapter 1, and AI systems built for your business.",
+    eyebrow: "Philadelphia small businesses",
+    title: "Get found. Never miss a call. Run lighter.",
+    sub: "Websites, AI phone answering, reviews and automations, built and run for you.",
   })
 }

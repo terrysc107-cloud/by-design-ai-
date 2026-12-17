@@ -1,3 +1,10 @@
+## 2026-12-17 — Philly front door (PR #39, OPEN, awaiting Terry's review)
+- Home repositioned for Philadelphia small businesses: services in 4 groups (get found, never miss a customer, run lighter, team AI training), how it works (call → needs assessment after sign-on → build → we run it on one monthly bill), unnamed proof, service area, FAQ.
+- Terry's rules: no prices; proof unnamed; needs assessment after sign-on; service area only (no address).
+- `lib/services.ts` is the single source (home, /coaching = Services page, FAQ JSON-LD). About drops SPD Cert Prep name + My AI Board. Header/footer: Services, Demo, Free Chapter 1. JsonLd areaServed = Philly + 4 PA counties + South Jersey.
+- Checks: tsc clean, check:claims ALL OK, new copy through checkPost = 0 violations, build OK, screenshots 390/1280 for /, /coaching, /about. Preview: by-design-ai-git-feat-philly-f-e4be25-terrysc107-9627s-projects.vercel.app
+- Next: Terry reviews preview → merge. Then per-service SEO pages (/services/[slug]) from the same data; Terry sets up Google Business Profile (service-area business).
+
 ---
 ## 2026-12-17 — Per-page share images (PR #37, merged + live)
 - Every page has its own link-preview image from one template, `lib/og.tsx`, via route `opengraph-image.tsx` files. Pages that set `openGraph` in metadata were dropping the root image, which is why /education, /about and blog posts showed none.
@@ -794,9 +801,9 @@ Design content.
 _Current repo state, refreshed automatically. This block is replaced, never appended —
 it is not a handoff. Real checkpoints live above, newest first._
 
-- Updated: 2026-12-17 14:06:28 EST
-- Branch: fix/og-images
-- Last commit: 00b9029 Per-page share images in brand; free Chapter 1 card; /chapter-1 link
+- Updated: 2026-12-17 15:09:49 EST
+- Branch: feat/philly-front-door
+- Last commit: b9760ba Home page: Philadelphia small-business front door; Services page; unnamed proof
 - Working tree: 1 uncommitted file(s)
 
 <!-- END AUTO-STATE -->
