@@ -1,3 +1,4 @@
+import { QUESTIONS, answerLabel } from './assessment'
 import { SITE_URL } from './resend'
 import type { IntakeSubmission } from './ai-review'
 import { DRIP_TOTAL } from './drip'
@@ -528,6 +529,27 @@ export function leadNotifyEmail(name: string, email: string): Email {
     <p style="margin:16px 0 0;color:#666;">Captured from the AIxDesign lead magnet form. They’ve entered the nurture sequence.</p>
   </div>`
   const text = `New lead\nName: ${name}\nEmail: ${email}\n\nCaptured from the AIxDesign lead magnet form.`
+  return { subject, html, text }
+}
+
+// ── Internal: needs check submitted ─────────────────────────────────────────
+export function assessmentNotifyEmail(d: {
+  name: string; email: string; business: string; phone: string; notes: string
+  answers: Record<string, string>; gaps: { title: string; fix: string }[]
+}): Email {
+  const e = escapeHtml
+  const rows = Object.entries(d.answers).map(([q, a]) => `${QUESTIONS.find(x => x.id === q)?.prompt ?? q}: ${answerLabel(q, a)}`)
+  const subject = `Needs check: ${d.business || d.name} (${d.gaps.length} gap${d.gaps.length === 1 ? '' : 's'})`
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:${INK};">
+    <p style="margin:0 0 8px;"><strong>New needs check</strong> (they were shown the button to book a call)</p>
+    <p style="margin:0;">Name: ${e(d.name)}<br>Business: ${e(d.business || '-')}<br>Email: <a href="mailto:${e(d.email)}">${e(d.email)}</a><br>Phone: ${e(d.phone || '-')}</p>
+    <p style="margin:16px 0 4px;"><strong>Gaps, biggest first</strong></p>
+    <ul style="margin:0;padding-left:18px;">${d.gaps.map(g => `<li>${e(g.title)} → ${e(g.fix)}</li>`).join('') || '<li>None flagged</li>'}</ul>
+    <p style="margin:16px 0 4px;"><strong>Answers</strong></p>
+    <ul style="margin:0;padding-left:18px;">${rows.map(r => `<li>${e(r)}</li>`).join('')}</ul>
+    ${d.notes ? `<p style="margin:16px 0 0;"><strong>Notes:</strong> ${e(d.notes)}</p>` : ''}
+  </div>`
+  const text = `New needs check\nName: ${d.name}\nBusiness: ${d.business || '-'}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}\n\nGaps:\n${d.gaps.map(g => `- ${g.title} -> ${g.fix}`).join('\n') || '- None'}\n\nAnswers:\n${rows.map(r => `- ${r}`).join('\n')}${d.notes ? `\n\nNotes: ${d.notes}` : ''}`
   return { subject, html, text }
 }
 

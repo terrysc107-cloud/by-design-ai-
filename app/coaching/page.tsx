@@ -34,7 +34,7 @@ export default function CoachingPage() {
             </p>
             <div className="work-actions">
               <a className="work-button work-button--primary" href={DISCOVERY_CALL_URL} target="_blank" rel="noreferrer">Book a discovery call <span>↗</span></a>
-              <Link className="work-button work-button--quiet" href="/voice-agent">Call the AI receptionist demo <span>→</span></Link>
+              <Link className="work-button work-button--quiet" href="/assessment">Take the 2-minute needs check <span>→</span></Link>
             </div>
             <p className="work-note">Serving {SERVICE_AREA}. Priced to your business after a needs assessment.</p>
           </div>

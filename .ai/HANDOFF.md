@@ -1,3 +1,9 @@
+## 2026-12-17 — Needs check (/assessment) replaces every "Call the demo" CTA
+- New /assessment: 10 one-tap questions (lib/assessment.ts) → gaps biggest first, each mapped to a service in lib/services.ts → contact form (name, business, email, phone, notes) → "pick a time" Calendly button.
+- POST /api/assessment: validates + recomputes gaps server-side, honeypot, saves bda_leads source='assessment' (ignoreDuplicates, NO drip), emails Terry the answers + gaps. Visitor gets no email (Terry clears outbound email).
+- All /voice-agent links (home, header, footer, Services, About, services.ts) now go to /assessment; /voice-agent dropped from sitemap (page still exists, demo backend down/on hold).
+- Checks: tsc, check:claims, checkPost on quiz copy 0 violations, build, Playwright full flow 390+1280 with mocked API.
+
 ## 2026-12-17 — Philly front door LIVE (#39) + industry pages LIVE (#40); voice agent ON HOLD (Terry 12/17: focus on site + promotion)
 - #39 merged: new home, /coaching = Services, About unnamed. #40 merged: /philadelphia/{home-services,auto,salons-barbers,restaurants,property-management,medical-dental} from `lib/industries.ts` (picks services from `lib/services.ts` by name). Linked from home + Services, in sitemap, own share cards. Copy: claim gate 0 violations.
 - FINDING: the live /voice-agent demo is DOWN. POST /api/voice-demo/session returns 502 upstream_unavailable. The voice service (~/call-voice-assistant-demo) was never deployed (docs/operations.md deployment gate); its Twilio toll-free +1 866-569-9983 has no webhook set. The site's "Call the demo" links lead there.
@@ -806,9 +812,9 @@ Design content.
 _Current repo state, refreshed automatically. This block is replaced, never appended —
 it is not a handoff. Real checkpoints live above, newest first._
 
-- Updated: 2026-12-17 15:09:49 EST
-- Branch: feat/philly-front-door
-- Last commit: b9760ba Home page: Philadelphia small-business front door; Services page; unnamed proof
-- Working tree: 1 uncommitted file(s)
+- Updated: 2026-12-17 15:33:19 EST
+- Branch: chore/handoff-1217
+- Last commit: a60e411 Handoff: voice agent on hold
+- Working tree: clean
 
 <!-- END AUTO-STATE -->
