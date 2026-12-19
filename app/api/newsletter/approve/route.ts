@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabase, hasSupabase } from '@/lib/supabase'
+import { approvalSecretMatches, getNewsletterApprovalConfig } from '@/lib/newsletter-approval'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,11 +48,21 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   if (!hasSupabase()) return messageResponse('Newsletter approval is not configured.', false)
 
+  const approvalConfig = getNewsletterApprovalConfig()
+  if (!approvalConfig) {
+    return messageResponse('Newsletter approver authentication is not configured.', false, 503)
+  }
+
   try {
     const form = await req.formData()
     const rawToken = form.get('token')
+    const rawSecret = form.get('approval_secret')
     const token = typeof rawToken === 'string' ? rawToken : ''
+    const approvalSecret = typeof rawSecret === 'string' ? rawSecret : ''
     if (!token) return messageResponse('Invalid approval request.', false)
+    if (!approvalSecretMatches(approvalSecret, approvalConfig.secret)) {
+      return messageResponse('Approval authentication failed.', false, 401)
+    }
 
     const issue = await findIssue(token)
     if (!issue) return messageResponse('We couldn’t find that newsletter issue.', false)
@@ -66,7 +77,12 @@ export async function POST(req: NextRequest) {
     const now = new Date().toISOString()
     const { data: updated, error } = await getSupabase()
       .from('bda_newsletter_issues')
-      .update({ status: 'approved', approved_at: now, updated_at: now })
+      .update({
+        status: 'approved',
+        approved_at: now,
+        approved_by: approvalConfig.actor,
+        updated_at: now,
+      })
       .eq('id', issue.id)
       .eq('status', 'draft')
       .select('id')
@@ -93,16 +109,18 @@ function confirmationResponse(subject: string, token: string): NextResponse {
     <p style="margin:0 0 24px;color:#526071;font-size:16px;line-height:1.6;">Approve “${safeSubject}” for delivery to all active subscribers on the next authorized send run?</p>
     <form method="post" action="/api/newsletter/approve">
       <input type="hidden" name="token" value="${safeToken}" />
+      <label for="approval_secret" style="display:block;margin:0 0 8px;color:#526071;font-size:13px;font-weight:700;">Approval password</label>
+      <input id="approval_secret" name="approval_secret" type="password" autocomplete="current-password" required style="box-sizing:border-box;width:100%;margin:0 0 16px;padding:12px;border:1px solid #C8D3E1;border-radius:8px;font-size:16px;" />
       <button type="submit" style="border:0;border-radius:8px;background:#2878FF;color:#fff;cursor:pointer;font-size:14px;font-weight:700;padding:14px 20px;">Approve for next send run</button>
     </form>
     <p style="margin:18px 0 0;color:#7A8796;font-size:12px;line-height:1.5;">Nothing is sent by opening this page. Delivery remains a separate authenticated cron action.</p>`
   return pageResponse(content, 200)
 }
 
-function messageResponse(message: string, ok: boolean): NextResponse {
+function messageResponse(message: string, ok: boolean, errorStatus = 400): NextResponse {
   const content = `<p style="margin:0 0 12px;color:${ok ? '#2878FF' : '#B42318'};font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;">AIxDesign</p>
     <p style="margin:0;color:#526071;font-size:16px;line-height:1.6;">${escapeHtml(message)}</p>`
-  return pageResponse(content, ok ? 200 : 400)
+  return pageResponse(content, ok ? 200 : errorStatus)
 }
 
 function pageResponse(content: string, status: number): NextResponse {
