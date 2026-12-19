@@ -52,6 +52,7 @@ export interface IssueRow extends GeneratedIssue {
   failed_count: number
   created_at: string
   approved_at: string | null
+  approved_by: string | null
   send_started_at: string | null
   sent_at: string | null
   updated_at: string
@@ -277,10 +278,18 @@ async function patchIssue(id: string, fields: Record<string, unknown>): Promise<
   if (error) throw new Error(`Failed to update issue ${id}: ${error.message}`)
 }
 
-export async function setIssueStatus(id: string, status: IssueStatus): Promise<void> {
-  const extra: Record<string, unknown> = { status }
-  if (status === 'approved') extra.approved_at = new Date().toISOString()
-  await patchIssue(id, extra)
+export async function approveIssue(id: string, approvedBy: string): Promise<void> {
+  const actor = approvedBy.trim()
+  if (!actor) throw new Error('An approving actor is required.')
+  await patchIssue(id, {
+    status: 'approved',
+    approved_at: new Date().toISOString(),
+    approved_by: actor,
+  })
+}
+
+export async function setIssueStatus(id: string, status: Exclude<IssueStatus, 'approved'>): Promise<void> {
+  await patchIssue(id, { status })
 }
 
 export async function setIssueFields(id: string, fields: Partial<IssueRow>): Promise<void> {

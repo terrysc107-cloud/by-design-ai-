@@ -19,6 +19,7 @@
 import {
   listIssues,
   resolveIssueId,
+  approveIssue,
   setIssueStatus,
   setIssueFields,
   type IssueStatus,
@@ -79,8 +80,10 @@ async function cmdApprove(idArg: string) {
     console.log(`\n  [${short(r.id)}] is "${r.status}" — only drafts can be approved.\n`)
     return
   }
-  await setIssueStatus(r.id, 'approved')
-  console.log(`\n  ✓ Approved [${short(r.id)}] — "${r.subject}". It sends on the next run.\n`)
+  const actor = process.env.NEWSLETTER_APPROVER_IDENTITY?.trim()
+  if (!actor) throw new Error('NEWSLETTER_APPROVER_IDENTITY is required to record who approved the issue.')
+  await approveIssue(r.id, actor)
+  console.log(`\n  ✓ Approved [${short(r.id)}] by ${actor} — "${r.subject}". It sends on the next run.\n`)
 }
 
 async function cmdCancel(idArg: string) {
